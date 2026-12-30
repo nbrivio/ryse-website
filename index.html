@@ -42,7 +42,11 @@ addEventListener('load',function(){setTimeout(function(){if(!window.__ryse)h.cla
 :root{
   --primary:#E0741E; --primary-text:#A6420B; --deep:#C2500F;
   --ink:#15100A; --bone:#FFFCF8; --stone:#FBF2E8; --card:#FFFFFF;
-  --text:#4A3B2D; --muted:#7B6D60; --line:rgba(21,16,10,.12);
+  --text:#4A3B2D; --muted:#7B6D60; --line:rgba(21,16,10,.12); --sand:#F3E9DC; --peach:#F1D2B8;
+  --kx-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.5 57h7M57 53.5v7' stroke='%2315100A' stroke-opacity='.17'/%3E%3C/svg%3E");
+  --kx-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.5 57h7M57 53.5v7' stroke='%23fff' stroke-opacity='.3'/%3E%3C/svg%3E");
+  --kx-o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M51 57h12M57 51v12' stroke='%23E0741E'/%3E%3C/svg%3E");
+  --kx-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M51 57h12M57 51v12' stroke='%23fff'/%3E%3C/svg%3E");
   --font:'Inter','Inter fallback',-apple-system,BlinkMacSystemFont,system-ui,'Helvetica Neue',Arial,sans-serif;
   --font-app:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;
   --fs-h1:clamp(2.75rem,7.6vw,6.75rem);
@@ -58,11 +62,12 @@ addEventListener('load',function(){setTimeout(function(){if(!window.__ryse)h.cla
 }
 @media (prefers-color-scheme: dark){
   :root{--primary-text:#EE8A3A; --ink:#F5EDE4; --bone:#120D08; --stone:#1A1209; --card:#1C1510;
-    --text:#D8C9BA; --muted:#A39382; --line:rgba(245,237,228,.14)}
+    --text:#D8C9BA; --muted:#A39382; --line:rgba(245,237,228,.14); --sand:#1B130A; --peach:#4A2E1A;
+    --kx-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.5 57h7M57 53.5v7' stroke='%23F5EDE4' stroke-opacity='.17'/%3E%3C/svg%3E")}
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-padding-block-start:calc(var(--header-h) + 1rem);-webkit-text-size-adjust:100%}
-body{font-family:var(--font);background:var(--bone);color:var(--text);font-size:var(--fs-body);line-height:1.6;
+html{scroll-padding-block-start:calc(var(--header-h) + 1rem);-webkit-text-size-adjust:100%;background:var(--bone)}
+body{font-family:var(--font);background:#0C0805;color:var(--text);font-size:var(--fs-body);line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;text-wrap:pretty;font-optical-sizing:auto;font-feature-settings:'ss03','cv11'}
 h1,h2{color:var(--ink);font-weight:550;letter-spacing:-.028em;line-height:1.03;text-wrap:balance}
 h1{font-size:var(--fs-h1);line-height:1;letter-spacing:-.03em}
@@ -73,21 +78,46 @@ a{color:inherit;text-decoration:none}
 .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bone);padding:10px 16px;border-radius:999px;z-index:99}
 .skip:focus{top:12px}
 .btn{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:.98rem;min-height:48px;padding:13px 26px;border-radius:999px;
-  background:var(--primary-text);color:#fff;transition:background .2s var(--ease),transform .2s var(--ease)}
-@media (hover:hover){.btn:hover{background:var(--deep)}}
+  background:#A6420B;color:#fff;transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn svg{width:1em;height:1em;stroke-width:2;transition:transform .25s var(--ease)}
+@media (hover:hover){.btn:hover{background:#C2500F}.btn:hover svg{transform:translate(2px,-2px)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .idx{font-size:var(--fs-label);font-weight:560;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-text);
   display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .idx::before{content:"";width:26px;height:1px;background:var(--primary);flex:none}
 .idx i{flex:1;height:1px;background:var(--line)}
 .idx em{font-style:normal;color:var(--muted);letter-spacing:.04em;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Passkreuze wie auf einem Druckbogen: liegen ueber den Flaechen und unter dem Text */
-#feld{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
-.feld #feld{display:block}
-.show,.night>*,.orange>*,footer{position:relative;z-index:2}
-/* Ohne Skript dieselben Kreuze als ruhiges Muster */
-html:not(.feld) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.500 57h7M57 53.500v7' stroke='%2315100A' stroke-opacity='.17'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme: dark){html:not(.feld) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.500 57h7M57 53.500v7' stroke='%23F5EDE4' stroke-opacity='.17'/%3E%3C/svg%3E")}}
+/* Der Stapel. Jede Flaeche ist eine Tafel mit runder Oberkante. Hat man ihr Ende
+   erreicht, bleibt sie stehen und die naechste schiebt sich darueber, so wie sich
+   die Karten in der App uebereinanderlegen. Passkreuze sind auf jede Tafel gedruckt. */
+.tafel{--r:clamp(26px,4vw,56px);position:relative;border-radius:var(--r) var(--r) 0 0;padding-bottom:var(--r);transform-origin:50% var(--oy,50%);
+  background-color:var(--bone);background-image:var(--kx-d);background-size:114px 114px}
+main>.tafel:first-of-type{border-radius:0}
+main>.tafel:not(:first-of-type){margin-top:calc(var(--r) * -1)}
+.tafel>*{position:relative;z-index:1}
+.tafel.sand{background-color:var(--sand)}
+.tafel[data-ton=dunkel]{background-color:#000;background-image:var(--kx-l)}
+.tafel[data-ton=orange]{background-image:var(--kx-l),linear-gradient(165deg,#DF6417,#C24F0D 50%,#9C370A);background-size:114px 114px,auto}
+.stapel .tafel{position:sticky;top:var(--pin,0px)}
+/* Unter dem Zeiger faerben sich die Kreuze */
+.tafel::before{content:"";position:absolute;left:0;top:0;width:420px;height:420px;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  transform:translate(calc(var(--mx,0px) - 210px),calc(var(--my,0px) - 210px));
+  background:var(--kx-o) calc(210px - var(--mx,0px)) calc(210px - var(--my,0px))/114px 114px;
+  -webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.tafel[data-ton=orange]::before{background-image:var(--kx-w)}
+.tafel.zeig::before{opacity:1}
+/* Eine Tafel, ueber die sich die naechste schiebt, tritt zurueck */
+.tafel::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none}
+.anker{display:block;height:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);align-items:end}
+.zwei p{max-width:26em}
+.zwei h2,.bt h2{max-width:12ch}
+.riese{font-size:clamp(3.2rem,13vw,13.5rem);font-weight:560;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-ton=orange] .idx,[data-ton=orange] .idx em{color:#15100A}
+[data-ton=orange] .idx::before{background:#15100A}
+[data-ton=orange] .idx i{background:rgba(21,16,10,.35)}
 
 /* Kopfzeile: ueber dem Hero frei, beim Scrollen eine Pille */
 header.nav{position:fixed;inset:0 0 auto 0;z-index:60}
@@ -102,11 +132,11 @@ html:not(.js) .nav-cta{opacity:1;visibility:visible}
 
 /* Buehne: drei Spalten, das Geraet bleibt in der Mitte stehen */
 .show{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(28px,5vw,88px);max-width:1280px;margin:0 auto;padding:0 28px}
-.stage{grid-column:2;grid-row:2 / span 7}
+.stage{grid-column:2;grid-row:2 / span 4}
 .stick{position:sticky;top:calc(50svh - var(--ph) / 2 + 24px);padding-bottom:8svh}
 .cell{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .l{grid-column:1}.r{grid-column:3;align-items:flex-start}
-.row2{grid-row:3}.row3{grid-row:4}.row4{grid-row:5}.row5{grid-row:6}.row6{grid-row:7}.row7{grid-row:8}
+.row2{grid-row:3}.row3{grid-row:4}.row4{grid-row:5}
 /* Nach dem Auftakt steht das Geraet einen Moment allein, dann beginnt der Ablauf */
 .gap{grid-column:2;grid-row:2;height:42svh}
 /* Auftakt: eine Zeile, die Geschichte in zwei Saetzen, ein Knopf. Das Geraet steigt darunter auf. */
@@ -142,13 +172,13 @@ html:not(.js) .nav-cta{opacity:1;visibility:visible}
 .sb b{font-size:1.55em;font-weight:600}
 .sb svg{width:6.4em;height:1.3em}
 .scr{position:absolute;inset:0;padding:6.2em 2.2em 0;opacity:0;transition:opacity .45s var(--ease),transform .6s var(--ease);background:linear-gradient(#FAF6F2,#FDFBF9)}
-.stage:not([data-step]) .s0,.stage[data-step="0"] .s0,.stage[data-step="1"] .s1,.stage[data-step="4"] .s4,.stage[data-step="5"] .s5{opacity:1}
+.stage:not([data-step]) .s0,.stage[data-step="0"] .s0,.stage[data-step="1"] .s1{opacity:1}
 /* Blaetter schieben von unten herein, wie in der App */
 .sheet{padding:0;background:rgba(60,50,44,.32);opacity:1;visibility:hidden;transition:visibility 0s .6s}
 .sheet .pg{position:absolute;inset:5.4em 0 0;border-radius:3.6em 3.6em 0 0;background:#FAF6F2;padding:2.6em 2.2em 0;transform:translateY(104%);transition:transform .6s var(--ease)}
-.stage[data-step="2"] .s2,.stage[data-step="3"] .s3,.stage[data-step="6"] .s6{visibility:visible;transition-delay:0s}
-.stage[data-step="2"] .s2 .pg,.stage[data-step="3"] .s3 .pg,.stage[data-step="6"] .s6 .pg{transform:none}
-.stage[data-step="2"] .s1,.stage[data-step="3"] .s4,.stage[data-step="6"] .s5{opacity:1}
+.stage[data-step="2"] .s2,.stage[data-step="3"] .s3{visibility:visible;transition-delay:0s}
+.stage[data-step="2"] .s2 .pg,.stage[data-step="3"] .s3 .pg{transform:none}
+.stage[data-step="2"] .s1,.stage[data-step="3"] .s4{opacity:1}
 
 .ttl{font-size:3.5em;font-weight:500;letter-spacing:-.025em;display:block;margin:.5em 0 .55em}
 .band{display:flex;border-radius:2.4em;padding:1.5em .6em;color:#fff;text-align:center;background:linear-gradient(100deg,#F2AE68,#E27F38 50%,#C8602A);box-shadow:0 1.2em 2.4em -1em rgba(200,96,42,.55)}
@@ -225,9 +255,8 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .ln span{font-size:1.5em}.ln b{font-size:1.5em;font-weight:500}.ln small{font-size:1.25em;color:#6E655C}
 .ln.tot{border-top:.1em solid rgba(21,16,10,.1);margin-top:.9em;padding-top:1.1em}
 .ln.tot span{font-size:1.8em;font-weight:600}.ln.tot b{font-size:1.9em;font-weight:600;color:#7A3F1D}
-.cta{display:block;text-align:center;border-radius:1.9em;background:#DC7E36;color:#fff;padding:1.15em;margin-top:1.8em}
-.cta b{font-size:1.6em;font-weight:600}
-.cta.br{background:#7A3F1D}
+.knopf{display:block;text-align:center;border-radius:1.9em;background:#DC7E36;color:#fff;padding:1.15em;margin-top:1.8em}
+.knopf b{font-size:1.6em;font-weight:600}
 .box{background:#fff;border-radius:2.4em;padding:1.5em 1.7em}
 .box p{font-size:1.4em;line-height:1.4;margin:0;max-width:none;color:#1A1612}
 .box p+p{margin-top:.9em}.box small{font-size:1.25em;color:#7A726A}
@@ -237,78 +266,123 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .via div{flex:1}.via b{display:block;font-size:1.5em;font-weight:500}.via small{font-size:1.2em;color:#7A726A}
 .note{display:block;font-size:1.25em;color:#7A726A;margin:.9em .4em 0;line-height:1.35}
 
-/* Rechnungen: der Zustand springt auf bezahlt */
-.swap{position:relative;display:inline-block}
-.swap .g{position:absolute;left:0;top:0;opacity:0;transform:scale(.8);transition:opacity .35s var(--ease) .7s,transform .45s var(--ease) .7s}
-.swap .b{transition:opacity .3s var(--ease) .7s}
-.stage[data-step="4"] .swap .g,.stage[data-step="5"] .swap .g{opacity:1;transform:none}
-.stage[data-step="4"] .swap .b,.stage[data-step="5"] .swap .b{opacity:0}
-
-/* Finanzen: Balken wachsen */
-.yr{text-align:center;margin:1.5em 0 .8em}.yr b{font-size:2em;font-weight:600}
-.bars{display:flex;align-items:flex-end;gap:.55em;height:16em;border-bottom:.1em dashed rgba(21,16,10,.18);padding:0 .3em}
-.bars i{flex:1;border-radius:.5em .5em 0 0;background:#F0D3BB;height:calc(var(--h) * 1%);transform-origin:bottom;transform:scaleY(.04);transition:transform .9s var(--ease);transition-delay:calc(var(--n) * 45ms)}
-.bars i.on{background:#DC7E36}
-.stage[data-step="5"] .bars i,.stage[data-step="6"] .bars i{transform:none}
-.mon{display:flex;gap:.55em;padding:.5em .3em 0}.mon span{flex:1;text-align:center;font-size:.95em;color:#7A726A}
-.tx{display:flex;align-items:center;gap:1em;background:#fff;border-radius:1.8em;padding:1.2em 1.5em;margin-top:1.6em}
-.tx::before{content:"";width:.9em;height:.9em;border-radius:50%;background:#2F6B45}
-.tx div{flex:1}.tx b{display:block;font-size:1.5em;font-weight:500}.tx small{font-size:1.2em;color:#6E655C}
-.tx em{font-style:normal;font-size:1.55em;font-weight:600;color:#2F6B45}
-
 /* ---------- Karten, die neben dem Geraet stehen ---------- */
 .fly{width:min(100%,330px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px -30px rgba(120,60,20,.35);font-size:.94rem;line-height:1.4}
 .fly .cap2{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;display:block;margin-bottom:12px}
 .fly .it{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .fly .it:first-of-type{border-top:0}
-.fly .it b{font-weight:500}.fly .it span{color:var(--muted)}
-.paper{background:#fff;color:#15100A;border-radius:6px;padding:16px 16px 14px;width:min(100%,330px);box-shadow:0 30px 60px -28px rgba(21,16,10,.4),0 0 0 1px rgba(21,16,10,.06);font-size:.62rem;line-height:1.35;transform:rotate(-2deg)}
-.paper .cut{border-top:1px dashed #8a8580;margin:0 -16px 12px;position:relative}
-.paper .cols{display:grid;grid-template-columns:.9fr 1fr 1.25fr;gap:12px}
-.paper .cols>div+div{border-left:1px dashed #b9b4ae;padding-left:12px}
-.paper .cols>div:last-child{border-left:0;padding-left:0}
-.paper h3{font-size:.74rem;font-weight:600;margin-bottom:6px;letter-spacing:0}
-.paper b{display:block;font-size:.5rem;font-weight:600;margin-top:6px}
-.paper svg{width:100%;height:auto;display:block}
+.fly .it b{font-weight:500}.fly .it span{color:var(--muted);white-space:nowrap}
+.fly{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover){.fly:hover{transform:translateY(-4px)}}
 .bubble{background:#E9E9EB;color:#15100A;border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:.9rem}
 .bubble .pdf{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.82rem}
 .bubble .pdf::before{content:"PDF";font-size:.6rem;font-weight:600;color:#A6420B;border:1px solid currentColor;border-radius:4px;padding:6px 4px}
-.paid{display:flex;align-items:center;gap:16px}
-.paid .ok{width:54px;height:54px;border-radius:50%;background:#DCEADF;color:#2F6B45;display:grid;place-items:center;flex:none}
-.paid .ok svg{width:26px;height:26px}
-.paid b{display:block;font-size:1.6rem;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.paid span{color:var(--muted)}
-.ring{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
-.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:15}
-.ring li{list-style:none;display:flex;align-items:center;gap:8px;font-size:.82rem;padding:3px 0}
-.ring li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .files .it::before{content:attr(data-t);font-size:.6rem;font-weight:600;color:var(--primary-text);border:1px solid currentColor;border-radius:4px;padding:5px 5px;align-self:center}
 .files .it b{flex:1}
 
+/* ---------- Der Beleg: das Blatt waechst ins Bild, der Zahlteil loest sich ---------- */
+.stapel .beleg .szene{height:230svh}
+.pin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(28px,6vw,110px);max-width:1280px;margin:0 auto;
+  padding:calc(var(--header-h) + 20px) 28px 40px;min-height:100svh;
+  --a:clamp(0,calc(var(--t,1) * 2.4),1);--b:clamp(0,calc((var(--t,1) - .5) * 2.6),1)}
+.stapel .pin{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip}
+.bt p{max-width:24em;margin-top:22px}
+.a4{--aw:min(38vw,50svh);width:var(--aw);font-size:calc(var(--aw) / 60);position:relative;color:#15100A;line-height:1.35;font-feature-settings:normal;
+  transform:translateY(calc((1 - var(--a)) * 24svh)) scale(calc(.68 + .32 * var(--a)));transform-origin:50% 55%}
+.a4-top,.a4-zt{background:#fff;box-shadow:0 2.6em 5em -2.2em rgba(21,16,10,.4),0 0 0 1px rgba(21,16,10,.06);position:relative}
+.a4-top{aspect-ratio:210/192;padding:4.2em 4.6em 0}
+.a4-h{display:flex;justify-content:space-between;align-items:flex-start}
+.a4-h b{font-size:2.1em;font-weight:650}.a4-h i{width:5em;height:5em;border-radius:1em;background:#2F4A3A}
+.a4-top small{display:block;font-size:1.05em;color:#817b74;border-bottom:1px solid #e4e1dc;padding-bottom:1.5em;margin-top:-2.2em}
+.a4-top strong{display:block;font-size:3.4em;font-weight:700;letter-spacing:-.02em;margin:.5em 0 .45em}
+.a4-2{display:grid;grid-template-columns:1.6fr 1fr;gap:2em}.a4-2 div{font-size:1.25em}
+.a4-2 em{display:block;font-style:normal;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:#817b74;margin:0 0 .3em}
+.a4-t{display:flex;justify-content:space-between;background:#1b1b1f;color:#fff;padding:.7em 1.2em;margin-top:2em}.a4-t span{font-size:1.05em;font-weight:600}
+.a4-r{display:flex;justify-content:space-between;padding:.9em 1.2em;border-bottom:1px solid #e4e1dc}.a4-r span,.a4-r b{font-size:1.25em}
+.a4-s{display:flex;justify-content:flex-end;gap:5em;padding:1.1em 1.2em .7em}.a4-s span{font-size:1.15em;color:#55504a}
+.a4-tot{position:relative;margin-left:auto;width:54%;display:flex;justify-content:space-between;background:#16161a;color:#fff;border-radius:.7em;padding:1em 1.4em}
+.a4-tot span,.a4-tot b{font-size:1.4em;font-weight:650}
+.a4-zt{aspect-ratio:210/105;padding:2em 2.4em;border-top:1px dashed #8a8580;display:grid;grid-template-columns:.95fr 1fr 1.2fr;gap:1.6em;
+  transform-origin:0 0;transform:translateY(calc(var(--b) * 2.8em)) rotate(calc(var(--b) * 2.2deg))}
+.a4-zt>div{font-size:1.05em;position:relative}.a4-zt>div:nth-child(2){border-left:1px dashed #b9b4ae;padding-left:1.5em}
+.a4-zt b{display:block;font-size:.8em;margin-top:.7em}.a4-zt .zh{font-size:1.4em;font-weight:700;margin:0 0 .4em}
+.a4-zt svg{display:block;width:100%;max-width:11em;height:auto}
+/* Markierungen wie bei einer Erkennung: Rahmen mit Schild */
+.mk{position:absolute;border:1px solid #E0741E;border-radius:.5em;pointer-events:none;opacity:var(--k,1)}
+.mk i{position:absolute;left:-1px;bottom:100%;font-style:normal;font-size:.72rem;font-weight:600;line-height:1.2;background:#E0741E;color:#15100A;padding:3px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
+.mk1{right:4em;top:3.6em;width:6.2em;height:6.2em;--k:clamp(0,calc((var(--t,1) - .2) * 9),1)}
+.mk2{inset:-.7em;--k:clamp(0,calc((var(--t,1) - .36) * 9),1)}
+.mk3{inset:-.6em 0 -.6em .6em;--k:clamp(0,calc((var(--t,1) - .72) * 9),1)}
+
+/* ---------- Zahlung: der Betrag als Bild ---------- */
+.zahl .wrap,.daten .wrap{padding-top:clamp(96px,13vw,170px)}
+.zahl .riese{color:#fff;margin:clamp(22px,3vw,44px) 0 clamp(44px,8vw,120px)}
+.zahl h2,.zahl .zwei p{color:#fff}.zahl .zwei p{font-weight:500}
+.zahl .wrap{padding-bottom:clamp(70px,9vw,130px)}
+
+/* ---------- Finanzen und Abschluss: die Zahlen in voller Breite ---------- */
+.daten .riese{color:var(--ink);margin-top:clamp(40px,7vw,100px)}
+.saeulen,.monate{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(5px,1.3vw,20px)}
+.saeulen{height:clamp(190px,36svh,340px);margin-top:clamp(26px,4vw,52px);border-bottom:1px solid var(--line)}
+.saeulen div{display:flex;align-items:flex-end;height:100%}
+.saeulen i{display:block;width:100%;height:calc(var(--h) * 1%);min-height:2px;background:var(--peach);border-radius:clamp(4px,.8vw,12px) clamp(4px,.8vw,12px) 0 0;
+  transform-origin:bottom;transition:transform 1s var(--ease);transition-delay:calc(var(--n) * 50ms)}
+.saeulen .on i{background:var(--primary)}
+.js .saeulen:not(.in) i{transform:scaleY(.02)}
+.monate{padding-top:10px;font-size:var(--fs-small);color:var(--muted);text-align:center}
+.abschluss{margin-top:clamp(84px,12vw,160px);padding-bottom:clamp(70px,9vw,130px);align-items:center}
+.abschluss .fly{width:min(100%,440px);justify-self:end}
+.abschluss p{margin-top:22px}
+
 /* Schwarzer Atemraum: der Satz fuellt sich beim Scrollen Wort fuer Wort */
-.night{background:#000;text-align:center;padding:clamp(150px,24vw,300px) 28px}
+.night{text-align:center;padding:clamp(150px,24vw,300px) 28px calc(clamp(150px,24vw,300px) + var(--r))}
 .night h2{color:#fff;font-size:var(--fs-statement);line-height:1;letter-spacing:-.035em;max-width:none}
 .night h2>span{display:block}
 .night h2 em{font-style:normal;color:#F08A3C}
 .night .w{opacity:.24;transition:opacity .3s linear}
 .night .w.on{opacity:1}
 /* Orange Flaeche */
-.orange{background:linear-gradient(165deg,#DF6417,#C24F0D 50%,#9C370A);text-align:center;padding:clamp(150px,18vw,230px) 28px clamp(110px,14vw,180px)}
-.orange h2{color:#fff;font-size:var(--fs-statement);line-height:1;letter-spacing:-.035em;max-width:none}
-.orange p{color:#fff;font-size:var(--fs-lead);font-weight:500;margin-top:22px}
-.orange .btn{background:#fff;color:#15100A;margin-top:clamp(32px,4vw,48px)}
-@media (hover:hover){.orange .btn:hover{background:#FFF0E4}}
+.cta{text-align:center;padding:clamp(150px,18vw,230px) 28px calc(clamp(110px,14vw,180px) + var(--r))}
+.cta h2{color:#fff;font-size:var(--fs-statement);line-height:1;letter-spacing:-.035em;max-width:none}
+.cta p{color:#fff;font-size:var(--fs-lead);font-weight:500;margin-top:22px}
+.cta .btn{background:#fff;color:#15100A;margin-top:clamp(32px,4vw,48px)}
+@media (hover:hover){.cta .btn:hover{background:#FFF0E4}}
 
-footer{padding:56px 28px 40px;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;font-size:var(--fs-small);color:var(--muted)}
+/* Fusszeile: die Wortmarke in voller Breite, als letzte Karte auf dem Stapel */
+footer{position:relative;z-index:2;background:#0C0805;color:#B9AA9A;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:calc(clamp(26px,4vw,56px) * -1);padding:clamp(56px,8vw,110px) 28px 32px}
+footer .fw{display:block;width:100%;max-width:1224px;height:auto;margin:0 auto clamp(40px,6vw,84px)}
+footer .fz{max-width:1224px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;font-size:var(--fs-small);border-top:1px solid rgba(245,237,228,.16);padding-top:18px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 8px}
-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--text)}
-@media (hover:hover){footer a:hover{color:var(--primary-text)}}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#F5EDE4;transition:color .2s}
+@media (hover:hover){footer a:hover{color:#EE8A3A}}
+
+/* Rand mit den sieben Stationen */
+.rail{display:none}
+@media (min-width:1340px){
+  .js .rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s,color .3s}
+  .js .rail.on{opacity:1;visibility:visible;transition-delay:0s}
+  .rail[data-ton=dunkel]{color:#fff}.rail[data-ton=orange]{color:#15100A}
+  .rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:28px;font-size:.68rem;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;opacity:.5;transition:opacity .2s}
+  .rail a::after{content:"";width:10px;height:1px;background:currentColor;transition:width .3s var(--ease)}
+  .rail a span{position:absolute;right:calc(100% + 10px);text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s}
+  .rail a[aria-current],.rail a:hover,.rail a:focus-visible{opacity:1}
+  .rail a[aria-current]::after{width:26px}
+  .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+}
 
 /* Telefon: eine Spalte, das Geraet steht oben, der Text laeuft darunter durch */
 @media (max-width:860px){
   :root{--pw:min(58vw,25svh);--header-h:64px}
   .show{grid-template-columns:minmax(0,1fr);padding:0 20px}
+  .wrap{padding:0 20px}
+  .zwei{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:26px;padding:calc(var(--header-h) + 8px) 20px 24px}
+  .a4{--aw:min(72vw,38svh);justify-self:center}
+  .bt p{margin-top:14px}
+  .mk i{font-size:.6rem;padding:2px 5px}
+  .monate{font-size:.62rem}
+  .abschluss .fly{justify-self:start}
+  footer{padding-left:20px;padding-right:20px}
   .l,.r{grid-column:1}
   .cell{position:relative;z-index:2;justify-content:flex-end}
   .gap{grid-column:1;height:calc(var(--ph) + 40px)}
@@ -323,6 +397,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
   .js .rv,.js .hero>*,.js .stage:not(.up) .phone{opacity:1;transform:none}
+  .js .saeulen:not(.in) i{transform:none}
   .js .boot .splash{opacity:0;visibility:hidden}
 }
 @media (forced-colors:active){.btn{border:1px solid ButtonText}}
@@ -337,7 +412,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<canvas id="feld" aria-hidden="true"></canvas>
+<nav class="rail" aria-label="Ablauf"><a href="#s1">01<span>Offerte</span></a><a href="#s2">02<span>Rechnung</span></a><a href="#s3">03<span>Senden</span></a><a href="#s4">04<span>Beleg</span></a><a href="#s5">05<span>Zahlung</span></a><a href="#s6">06<span>Finanzen</span></a><a href="#s7">07<span>Abschluss</span></a></nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 11.6 5 17 9.2M6 10v8.2c0 .5.4.8.8.8h10.4c.4 0 .8-.3.8-.8V12"/><path d="M10 19v-4h4v4"/><circle cx="19.3" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
@@ -350,27 +425,29 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="m5 8.500 7 5 7-5"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path d="M5 17.500V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9z"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-pf" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-mark" viewBox="31 143 113 122"><path fill="#fff" d="M 92.269531 149.847656 L 92.148438 149.945312 L 79.378906 147.351562 L 60.261719 143.46875 L 36.949219 162.269531 L 45.859375 173.316406 L 45.984375 173.347656 L 88.445312 181.96875 L 90.617188 182.414062 L 90.738281 182.4375 L 94.039062 183.109375 L 108.339844 186.015625 L 111.023438 186.566406 L 110.992188 189.28125 L 108.304688 188.734375 L 91.332031 185.289062 L 88.03125 184.617188 L 52.476562 213.292969 L 42.011719 221.730469 L 31.285156 230.382812 L 51.386719 255.304688 L 53.4375 253.652344 L 72.578125 238.214844 L 110.835938 207.359375 L 110.835938 207.386719 L 110.804688 209.695312 L 110.789062 210.878906 L 110.238281 253.140625 L 119.144531 264.1875 L 119.164062 264.191406 L 142.464844 245.398438 L 142.480469 244.371094 L 142.773438 222.355469 L 143.117188 195.8125 L 143.125 195.347656 L 143.105469 195.320312 L 143.550781 160.070312 Z"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="nav-in">
     <a href="#top" aria-label="Ryse, zum Seitenanfang"><img src="/assets/logo.svg" alt="Ryse" width="488" height="136"></a>
-    <a class="btn nav-cta" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden</a>
+    <a class="btn nav-cta" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden<svg class="ic" aria-hidden="true"><use href="#i-pf"/></svg></a>
   </div>
 </header>
 
 <main id="inhalt">
+<section class="tafel" data-ton="hell" aria-label="Ryse im Überblick">
 <div class="show" id="top">
 
   <div class="hero">
     <h1>Das Geschäft zuerst.</h1>
     <p class="lead">Du hast dich nicht selbständig gemacht, um Rechnungen zu schreiben. Ryse bringt dich von der Offerte bis zum Jahresabschluss, und du bleibst bei deiner Arbeit.</p>
-    <a class="btn" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden</a>
+    <a class="btn" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden<svg class="ic" aria-hidden="true"><use href="#i-pf"/></svg></a>
   </div>
   <div class="gap"></div>
 
-  <section class="cell l row2 beat" data-step="1" aria-labelledby="b1"><div>
+  <section class="cell l row2 beat" id="s1" data-step="1" aria-labelledby="b1"><div>
     <span class="idx">01 Offerte<i></i><em>OFR-2026-010</em></span>
     <h2 id="b1">Offerte in zwei Minuten.</h2>
     <p>Kunde wählen, Leistungen aus dem Katalog antippen, senden. Noch auf der Baustelle, bevor es sich jemand anders überlegt.</p>
@@ -382,21 +459,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
     <div class="it"><b>Website-Pflege</b><span>CHF 120.00</span></div>
   </div></div>
 
-  <section class="cell l row3 beat" data-step="2" aria-labelledby="b2"><div>
+  <section class="cell l row3 beat" id="s2" data-step="2" aria-labelledby="b2"><div>
     <span class="idx">02 Rechnung<i></i><em>RG-2026-027</em></span>
     <h2 id="b2">Ein Tipp, und sie ist die Rechnung.</h2>
     <p>Zugesagt? Aus der Offerte wird die Rechnung. Kunde, Positionen und MWST sind schon da, der Schweizer Zahlteil auch.</p>
   </div></section>
-  <div class="cell r row3" aria-hidden="true"><div class="paper rv">
-    <div class="cut"></div>
-    <div class="cols">
-      <div><h3>Empfangsschein</h3><b>Konto / Zahlbar an</b>Lindenblatt Studio GmbH<br>8590 Romanshorn<b>Betrag</b>CHF 1'113.45</div>
-      <div><h3>Zahlteil</h3><svg viewBox="0 0 25 25" role="img" aria-label=""><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM0 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#000"/><rect x="10.5" y="10.5" width="4" height="4" fill="#000"/><path d="M12 11.3h1v.95h.95v1h-.95v.95h-1v-.95h-.95v-1h.95z" fill="#fff"/></svg></div>
-      <div><b>Währung · Betrag</b>CHF 1'113.45<b>Zahlbar durch</b>Café Mohnblume<br>Marktplatz 2<br>9500 Wil</div>
-    </div>
+  <div class="cell r row3" aria-hidden="true"><div class="fly rv">
+    <span class="cap2">Aus Offerte wird Rechnung</span>
+    <div class="it"><b>OFR-2026-010</b><span>Akzeptiert</span></div>
+    <div class="it"><b>RG-2026-027</b><span>Entwurf</span></div>
+    <div class="it"><b>2 Positionen, MWST</b><span>CHF 1'113.45</span></div>
   </div></div>
 
-  <section class="cell l row4 beat" data-step="3" aria-labelledby="b3"><div>
+  <section class="cell l row4 beat" id="s3" data-step="3" aria-labelledby="b3"><div>
     <span class="idx">03 Senden<i></i><em>30.12.2026</em></span>
     <h2 id="b3">Raus damit.</h2>
     <p>Per E-Mail oder Nachricht, das PDF hängt an. Empfänger, Betreff und Text stehen bereit, du tippst nur noch auf Senden.</p>
@@ -404,53 +479,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   <div class="cell r row4" aria-hidden="true"><div class="fly rv" style="border:0;background:none;box-shadow:none;padding:0">
     <div class="bubble">Guten Tag Sarah Meier<br><br>Im Anhang finden Sie die Rechnung RG-2026-027 über CHF 1'113.45, zahlbar bis 30.01.2027.
       <div class="pdf">Rechnung-RG-2026-027.pdf</div></div>
-  </div></div>
-
-  <section class="cell l row5 beat" data-step="4" aria-labelledby="b4"><div>
-    <span class="idx">04 Zahlung<i></i><em>CHF 1'113.45</em></span>
-    <h2 id="b4">Bezahlt ist bezahlt.</h2>
-    <p>Ein Tipp, wenn das Geld da ist. Was offen bleibt, siehst du sofort. Die Zahlungserinnerung ist einen Knopf entfernt.</p>
-  </div></section>
-  <div class="cell r row5" aria-hidden="true"><div class="fly rv"><div class="paid">
-    <span class="ok"><svg class="ic" style="stroke-width:2.4"><use href="#i-ok"/></svg></span>
-    <div><b>CHF 1'113.45</b><span>Café Mohnblume, bezahlt</span></div>
-  </div></div></div>
-
-  <section class="cell l row6 beat" data-step="5" aria-labelledby="b5"><div>
-    <span class="idx">05 Finanzen<i></i><em>Dez CHF 2'398</em></span>
-    <h2 id="b5">Du weisst, wo du stehst.</h2>
-    <p>Jede bezahlte Rechnung landet in deinen Finanzen. Monat für Monat, Kunde für Kunde, ohne Tabelle.</p>
-  </div></section>
-  <div class="cell r row6" aria-hidden="true"><div class="fly rv">
-    <span class="cap2">Top Kunden 2026</span>
-    <div class="ring">
-      <svg viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="48" stroke="#DC7E36" pathLength="100" stroke-dasharray="29 71" stroke-dashoffset="0"/>
-        <circle cx="60" cy="60" r="48" stroke="#674A5C" pathLength="100" stroke-dasharray="23 77" stroke-dashoffset="-30"/>
-        <circle cx="60" cy="60" r="48" stroke="#7E9174" pathLength="100" stroke-dasharray="17 83" stroke-dashoffset="-54"/>
-        <circle cx="60" cy="60" r="48" stroke="#AC5E40" pathLength="100" stroke-dasharray="15 85" stroke-dashoffset="-72"/>
-        <circle cx="60" cy="60" r="48" stroke="#C2A97E" pathLength="100" stroke-dasharray="11 89" stroke-dashoffset="-88"/>
-      </svg>
-      <ul>
-        <li style="--c:#DC7E36">Weingut Rebhalde</li>
-        <li style="--c:#674A5C">Café Mohnblume</li>
-        <li style="--c:#7E9174">Bäckerei Sonnenkorn</li>
-        <li style="--c:#AC5E40">Velowerk Ostwind</li>
-        <li style="--c:#C2A97E">Pulse Training</li>
-      </ul>
-    </div>
-  </div></div>
-
-  <section class="cell l row7 beat" data-step="6" aria-labelledby="b6"><div>
-    <span class="idx">06 Abschluss<i></i><em>Q4 2026</em></span>
-    <h2 id="b6">Die Treuhand bekommt ein Paket.</h2>
-    <p>Ende Jahr ein ZIP mit allen Rechnungen und Zahlen. Die MWST-Abrechnung pro Quartal als PDF. Geteilt in einem Tipp.</p>
-  </div></section>
-  <div class="cell r row7" aria-hidden="true"><div class="fly files rv">
-    <span class="cap2">Für dein Treuhandbüro</span>
-    <div class="it" data-t="ZIP"><b>Jahresabschluss 2026</b></div>
-    <div class="it" data-t="PDF"><b>MWST-Abrechnung Q4 2026</b></div>
-    <div class="it" data-t="CSV"><b>Transaktionen, Rechnungen, Kunden</b></div>
   </div></div>
 
   <!-- Das Geraet ist Schmuck: der Inhalt steht in den Abschnitten daneben. -->
@@ -503,7 +531,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
       <div class="ln"><span>Flyer A5</span><b>CHF 380.00</b></div>
       <div class="ln"><span>Fotografie</span><b>CHF 650.00</b></div>
       <div class="ln tot"><span>Total</span><b>CHF 1'113.45</b></div>
-      <span class="cta"><b>Bearbeiten</b></span>
+      <span class="knopf"><b>Bearbeiten</b></span>
     </div></div>
 
     <div class="scr s4">
@@ -532,137 +560,188 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
       </div>
     </div></div>
 
-    <div class="scr s5">
-      <span class="ttl">Finanzen</span>
-      <div class="band"><div><b style="font-size:2em">CHF 27'802</b><i>Jahr 2026</i></div><div><b style="font-size:2em">CHF 2'398</b><i>Dez</i></div></div>
-      <div class="yr"><b>2026</b></div>
-      <div class="bars">
-        <i style="--h:0;--n:0"></i><i style="--h:100;--n:1"></i><i style="--h:54;--n:2"></i><i style="--h:63;--n:3"></i><i style="--h:8;--n:4"></i><i style="--h:53;--n:5"></i>
-        <i style="--h:63;--n:6"></i><i style="--h:0;--n:7"></i><i style="--h:79;--n:8"></i><i style="--h:32;--n:9"></i><i style="--h:37;--n:10"></i><i class="on" style="--h:46;--n:11"></i>
-      </div>
-      <div class="mon"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div>
-      <div class="tx"><div><b>Café Mohnblume</b><small>30.12.2026</small></div><em>CHF 1'113.45</em></div>
-      <div class="tx"><div><b>Pulse Training GmbH</b><small>18.12.2026</small></div><em>CHF 1'285.00</em></div>
-      <span class="fab"></span>
-      <div class="tabs"><span><svg class="ic"><use href="#i-home"/></svg><i>Home</i></span><span><svg class="ic"><use href="#i-doc"/></svg><i>Angebote</i></span><span><svg class="ic"><use href="#i-rcpt"/></svg><i>Rechnungen</i></span><span class="on"><svg class="ic"><use href="#i-fin"/></svg><i>Finanzen</i></span><span><svg class="ic"><use href="#i-cal"/></svg><i>Kalender</i></span></div>
-    </div>
-
-    <div class="scr sheet s6"><div class="pg">
-      <div class="bar"><b>Datenexport</b><span>Fertig</span></div>
-      <span class="cap" style="margin-top:0">JAHRESABSCHLUSS</span>
-      <div class="box"><div class="ln"><span>Geschäftsjahr</span><small>2026</small></div><span class="cta br" style="margin-top:1em"><b>Paket teilen</b></span></div>
-      <span class="note">Ein ZIP mit allen CSV-Dateien und Rechnungs-PDFs. Für dein Treuhandbüro.</span>
-      <span class="cap">MWST-ABRECHNUNG</span>
-      <div class="box"><div class="ln"><span>Zeitraum</span><small>Q4 2026</small></div><span class="cta br" style="margin-top:1em"><b>Abrechnung teilen</b></span></div>
-      <span class="note">Zusammenfassung als PDF, Details als CSV.</span>
-      <span class="cap">WEITERE DATEN</span>
-      <div class="box"><p>Rohdaten als CSV</p><small>Transaktionen, Rechnungen, Angebote, Termine</small></div>
-    </div></div>
-
     <div class="splash"><svg><use href="#i-mark"/></svg></div>
   </div></div></div></div>
 </div>
+</section>
 
-<section class="night" aria-labelledby="st">
+<span class="anker"></span>
+<section class="tafel sand beleg" id="s4" data-ton="hell" aria-labelledby="b4">
+  <div class="szene"><div class="pin">
+    <div class="bt">
+      <span class="idx">04 Beleg<i></i><em>RG-2026-027.pdf</em></span>
+      <h2 id="b4">So kommt sie an.</h2>
+      <p>Dein Logo, deine Positionen, die MWST gerechnet. Unten der Schweizer Zahlteil: Dein Kunde scannt ihn im E-Banking und zahlt.</p>
+    </div>
+    <div class="a4" aria-hidden="true">
+      <div class="a4-top">
+        <div class="a4-h"><b>Lindenblatt Studio GmbH</b><i></i></div>
+        <small>Seestrasse 12 · 8590 Romanshorn · hallo@lindenblatt-studio.ch</small>
+        <strong>Rechnung</strong>
+        <div class="a4-2"><div><em>Empfänger</em>Café Mohnblume<br>Sarah Meier<br>Marktplatz 2<br>9500 Wil</div><div><em>Fällig bis</em>30. Januar 2027<em style="margin-top:.9em">Nummer</em>RG-2026-027</div></div>
+        <div class="a4-t"><span>Beschreibung</span><span>Betrag</span></div>
+        <div class="a4-r"><span>Flyer A5</span><b>380.00</b></div>
+        <div class="a4-r"><span>Fotografie, Halbtag</span><b>650.00</b></div>
+        <div class="a4-s"><span>MwSt. 8.1%</span><span>83.45</span></div>
+        <div class="a4-tot"><span>Total CHF</span><b>1'113.45</b><span class="mk mk2"><i>MWST gerechnet</i></span></div>
+        <span class="mk mk1"><i>Dein Logo</i></span>
+      </div>
+      <div class="a4-zt">
+        <div><p class="zh">Empfangsschein</p><b>Konto / Zahlbar an</b>Lindenblatt Studio GmbH<br>8590 Romanshorn<b>Betrag</b>CHF 1'113.45</div>
+        <div><p class="zh">Zahlteil</p><svg viewBox="0 0 25 25" role="img" aria-label=""><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM0 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#000"/><rect x="10.5" y="10.5" width="4" height="4" fill="#000"/><path d="M12 11.3h1v.95h.95v1h-.95v.95h-1v-.95h-.95v-1h.95z" fill="#fff"/></svg><span class="mk mk3"><i>QR-Zahlteil</i></span></div>
+        <div><b style="margin-top:0">Währung · Betrag</b>CHF 1'113.45<b>Zahlbar durch</b>Café Mohnblume<br>Marktplatz 2<br>9500 Wil</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<span class="anker"></span>
+<section class="tafel zahl" id="s5" data-ton="orange" aria-labelledby="b5">
+  <div class="wrap">
+    <span class="idx">05 Zahlung<i></i><em>30.12.2026</em></span>
+    <p class="riese"><span aria-hidden="true">CHF <span data-count="1113.45" data-dec="2">1'113.45</span></span><span class="vh">CHF 1'113.45, bezahlt</span></p>
+    <div class="zwei">
+      <h2 id="b5">Bezahlt ist bezahlt.</h2>
+      <p>Ein Tipp, wenn das Geld da ist. Was offen bleibt, siehst du sofort. Die Zahlungserinnerung ist einen Knopf entfernt.</p>
+    </div>
+  </div>
+</section>
+
+<span class="anker"></span>
+<section class="tafel daten" id="s6" data-ton="hell" aria-labelledby="b6">
+  <div class="wrap">
+    <span class="idx">06 Finanzen<i></i><em>Jahr 2026</em></span>
+    <div class="zwei">
+      <h2 id="b6">Du weisst, wo du stehst.</h2>
+      <p>Jede bezahlte Rechnung landet in deinen Finanzen. Monat für Monat, Kunde für Kunde, ohne Tabelle.</p>
+    </div>
+    <p class="riese"><span aria-hidden="true">CHF <span data-count="27802" data-dec="0">27'802</span></span><span class="vh">CHF 27'802 Einnahmen im Jahr 2026</span></p>
+    <div class="saeulen" aria-hidden="true"><div style="--h:0;--n:0"><i></i></div><div style="--h:100;--n:1"><i></i></div><div style="--h:54;--n:2"><i></i></div><div style="--h:63;--n:3"><i></i></div><div style="--h:8;--n:4"><i></i></div><div style="--h:53;--n:5"><i></i></div><div style="--h:63;--n:6"><i></i></div><div style="--h:0;--n:7"><i></i></div><div style="--h:79;--n:8"><i></i></div><div style="--h:32;--n:9"><i></i></div><div style="--h:37;--n:10"><i></i></div><div class="on" style="--h:46;--n:11"><i></i></div></div>
+    <div class="monate" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div>
+    <section class="zwei abschluss" id="s7" aria-labelledby="b7">
+      <div>
+        <span class="idx">07 Abschluss<i></i><em>Q4 2026</em></span>
+        <h2 id="b7">Die Treuhand bekommt ein Paket.</h2>
+        <p>Ende Jahr ein ZIP mit allen Rechnungen und Zahlen. Die MWST-Abrechnung pro Quartal als PDF. Geteilt in einem Tipp.</p>
+      </div>
+      <div class="fly files rv">
+        <span class="cap2">Für dein Treuhandbüro</span>
+        <div class="it" data-t="ZIP"><b>Jahresabschluss 2026</b></div>
+        <div class="it" data-t="PDF"><b>MWST-Abrechnung Q4 2026</b></div>
+        <div class="it" data-t="CSV"><b>Transaktionen, Rechnungen, Kunden</b></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<span class="anker"></span>
+<section class="tafel night" data-ton="dunkel" aria-labelledby="st">
   <h2 id="st"><span>Weniger Papier.</span><span>Mehr <em>Geschäft.</em></span></h2>
 </section>
-<section class="orange" aria-labelledby="cta">
+<span class="anker"></span>
+<section class="tafel cta" data-ton="orange" aria-labelledby="cta">
   <h2 id="cta">14 Tage gratis.</h2>
   <p>Danach CHF 15 im Monat. Jederzeit kündbar.</p>
-  <a class="btn" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden</a>
+  <a class="btn" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden<svg class="ic" aria-hidden="true"><use href="#i-pf"/></svg></a>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 Ryse Solutions KLG · Talackerstrasse 15, 5037 Muhen</span>
-  <nav aria-label="Rechtliches"><a href="/ryse-legal/agb.html">AGB</a><a href="/ryse-legal/datenschutz.html">Datenschutz</a><a href="/ryse-legal/impressum.html">Impressum</a><a href="/ryse-legal/support.html">Support</a></nav>
+  <img class="fw" src="/assets/logo.svg" alt="" width="488" height="136" loading="lazy">
+  <div class="fz">
+    <span>© 2026 Ryse Solutions KLG · Talackerstrasse 15, 5037 Muhen</span>
+    <nav aria-label="Rechtliches"><a href="/ryse-legal/agb.html">AGB</a><a href="/ryse-legal/datenschutz.html">Datenschutz</a><a href="/ryse-legal/impressum.html">Impressum</a><a href="/ryse-legal/support.html">Support</a></nav>
+  </div>
 </footer>
 
 <script>
 (function(){
   window.__ryse = true;
-  var d = document, stage = d.querySelector('.stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d = document, root = d.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function all(q, n){ return [].slice.call((n || d).querySelectorAll(q)); }
+  var nav = d.querySelector('header.nav'), stage = d.querySelector('.stage'), beats = all('.beat'), st = d.getElementById('st'), words = [],
+      tafeln = all('main>.tafel'), fuss = d.querySelector('footer'), szene = d.querySelector('.szene'), nacht = d.querySelector('.night'),
+      rail = d.querySelector('.rail'), marks = all('.rail a'), ziele = marks.map(function(a){ return d.getElementById(a.getAttribute('href').slice(1)); }),
+      VH = innerHeight, wartet = 0;
 
-  /* Kopfzeile */
-  var nav = d.querySelector('header.nav');
-  function onScroll(){ nav.classList.toggle('scrolled', scrollY > 40); }
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  /* Der Satz im schwarzen Raum wird in Woerter zerlegt. */
+  (function split(n){ [].slice.call(n.childNodes).forEach(function(c){
+    if (c.nodeType === 3){ var f = d.createDocumentFragment(); c.nodeValue.split(/(\s+)/).forEach(function(w){
+      if (!w.trim()){ f.appendChild(d.createTextNode(w)); return; } var s = d.createElement('span'); s.className = 'w'; s.textContent = w; words.push(s); f.appendChild(s); });
+      n.replaceChild(f, c); } else split(c); }); })(st);
 
-  /* Welcher Abschnitt steht in der Mitte? Das Geraet zeigt den passenden Schirm. */
-  var beats = [].slice.call(d.querySelectorAll('.beat'));
-  function pick(){
-    var mid = innerHeight * (innerWidth <= 860 ? .8 : .72), step = 0;
+  /* Der Stapel: jede Tafel bleibt an ihrem Ende stehen. Die Hoehe misst das Skript. */
+  var mass = d.createElement('div'); mass.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; d.body.appendChild(mass);
+  function pins(){ VH = mass.offsetHeight || innerHeight;
+    tafeln.forEach(function(t){ var h = t.offsetHeight; t.style.setProperty('--pin', Math.min(0, VH - h) + 'px'); t.style.setProperty('--oy', (h > VH ? h - VH / 2 : h / 2) + 'px'); }); }
+  pins(); root.classList.add('stapel'); pins();
+  if (window.ResizeObserver){ var ro = new ResizeObserver(function(){ pins(); frage(); }); tafeln.forEach(function(t){ ro.observe(t); }); }
+
+  /* Wo ein Ziel laege, wenn nichts stehen bliebe: daran orientieren sich die Spruenge. */
+  function tafelOben(t){ var a = t.previousElementSibling; return a && a.classList.contains('anker') ? a.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(t).marginTop) : 0; }
+  function ort(el){ var t = el.closest('.tafel'), y = 0; for (var n = el; n && n !== t; n = n.offsetParent) y += n.offsetTop; return tafelOben(t) + y; }
+  function hin(y){ scrollTo({top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth'}); }
+  marks.forEach(function(a, i){ a.addEventListener('click', function(e){ var z = ziele[i]; e.preventDefault();
+    hin(z.classList.contains('tafel') ? tafelOben(z) + 1 : ort(z.classList.contains('beat') ? z.firstElementChild : z) - VH * .3); z.setAttribute('tabindex', '-1'); z.focus({preventScroll:true}); }); });
+  d.querySelector('.nav-in a').addEventListener('click', function(e){ e.preventDefault(); hin(0); });
+  /* Faellt der Fokus auf etwas, das unter einer anderen Tafel liegt, holt die Seite es hervor. */
+  d.addEventListener('focusin', function(e){ var el = e.target, t = el.closest && el.closest('.tafel'); if (!t || el.getAttribute('tabindex') === '-1') return;
+    var n = tafeln[tafeln.indexOf(t) + 1] || fuss, r = el.getBoundingClientRect();
+    if (n.getBoundingClientRect().top < r.bottom + 8 || r.top < 0 || r.bottom > VH) scrollTo(0, Math.max(0, ort(el) - VH * .35)); });
+
+  function bild(){
+    wartet = 0;
+    nav.classList.toggle('scrolled', scrollY > 40);
+    /* Schirm im Geraet */
+    var mid = VH * (innerWidth <= 860 ? .8 : .72), step = 0;
     beats.forEach(function(b){ if (b.firstElementChild.getBoundingClientRect().top < mid) step = +b.dataset.step; });
     if (stage.dataset.step != step) stage.dataset.step = step;
+    /* Satz fuellen */
+    var r = st.getBoundingClientRect(), q = calm ? 1 : cl((VH * .92 - r.top) / (VH * .5));
+    words.forEach(function(w, n){ w.classList.toggle('on', n < Math.ceil(q * words.length)); });
+    /* Beleg: Fortschritt der Szene */
+    r = szene.getBoundingClientRect(); szene.style.setProperty('--t', calm ? 1 : cl(-r.top / Math.max(1, r.height - VH)).toFixed(4));
+    /* Tafeln treten zurueck, wenn die naechste darueberfaehrt */
+    tafeln.forEach(function(t, i){ var n = tafeln[i + 1] || fuss, c = cl((VH - n.getBoundingClientRect().top) / VH);
+      if (calm) return;
+      t.style.setProperty('--dim', (c * .5).toFixed(3)); t.style.transform = c > .001 && c < 1 ? 'scale(' + (1 - .05 * c).toFixed(4) + ')' : ''; });
+    /* Rand */
+    if (rail){ var akt = -1, y = VH / 2, ton = 'hell';
+      ziele.forEach(function(z, i){ var e = z.classList.contains('beat') ? z.firstElementChild : z; if (e.getBoundingClientRect().top < VH * .62) akt = i; });
+      marks.forEach(function(a, i){ if (i === akt) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      for (var i = tafeln.length - 1; i >= 0; i--){ var b = tafeln[i].getBoundingClientRect(); if (b.top <= y && b.bottom > y){ ton = tafeln[i].dataset.ton; break; } }
+      rail.dataset.ton = ton;
+      rail.classList.toggle('on', beats[0].firstElementChild.getBoundingClientRect().top < VH * .85 && nacht.getBoundingClientRect().top > VH * .45); }
   }
-  addEventListener('scroll', pick, {passive:true}); addEventListener('resize', pick); pick();
+  function frage(){ if (!wartet) wartet = requestAnimationFrame(bild); }
+  addEventListener('scroll', frage, {passive:true}); addEventListener('resize', function(){ pins(); frage(); }); bild();
 
-  /* Karten neben dem Geraet */
+  /* Auftritte: Karten, Saeulen, Zahlen */
+  function zahl(v, dec){ var p = v.toFixed(dec).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "'"); return p.join('.'); }
+  function zaehle(el){ var to = +el.dataset.count, dec = +el.dataset.dec || 0, t0 = performance.now();
+    (function lauf(now){ var p = cl((now - t0) / 1300), e = 1 - Math.pow(1 - p, 3); el.textContent = zahl(to * e, dec); if (p < 1) requestAnimationFrame(lauf); })(t0); }
+  var auftritt = all('.rv,.saeulen,[data-count]');
   if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -22% 0px'});
-    d.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-  } else d.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var el = e.target; el.classList.add('in'); io.unobserve(el);
+      if (el.dataset.count && !calm) zaehle(el); }); }, {rootMargin:'0px 0px -18% 0px'});
+    auftritt.forEach(function(el){ io.observe(el); });
+  } else auftritt.forEach(function(el){ el.classList.add('in'); });
 
-  /* Startbild, dann oeffnet sich der Kartenstapel reihum. Ein Tipp uebernimmt. */
-  var cards = [].slice.call(d.querySelectorAll('.sc')), i = 0, auto = !calm, t;
+  /* Auftakt, Startbild, dann oeffnet sich der Kartenstapel reihum. Ein Tipp uebernimmt. */
+  var cards = all('.sc'), i = 0, auto = !calm, t;
   function open(n){ cards.forEach(function(c, k){ c.classList.toggle('open', k === n); }); i = n; }
   cards.forEach(function(c, k){ c.addEventListener('click', function(){ auto = false; clearInterval(t); open(k); }); });
   d.querySelector('.hero').classList.add('in'); stage.classList.add('up');
   setTimeout(function(){ stage.classList.remove('boot'); }, calm ? 0 : 1500);
   if (auto) t = setInterval(function(){ if (auto && stage.dataset.step == 0 && !d.hidden) open((i + 1) % cards.length); }, 2800);
 
-  /* Der Satz im schwarzen Raum fuellt sich Wort fuer Wort. */
-  var st = d.getElementById('st'), words = [];
-  (function split(n){ [].slice.call(n.childNodes).forEach(function(c){
-    if (c.nodeType === 3){ var f = d.createDocumentFragment(); c.nodeValue.split(/(\s+)/).forEach(function(w){
-      if (!w.trim()){ f.appendChild(d.createTextNode(w)); return; } var s = d.createElement('span'); s.className = 'w'; s.textContent = w; words.push(s); f.appendChild(s); });
-      n.replaceChild(f, c); } else split(c); }); })(st);
-  function fill(){ var r = st.getBoundingClientRect(), q = calm ? 1 : Math.max(0, Math.min(1, (innerHeight * .92 - r.top) / (innerHeight * .5)));
-    words.forEach(function(w, n){ w.classList.toggle('on', n < Math.ceil(q * words.length)); }); }
-  addEventListener('scroll', fill, {passive:true}); fill();
-
-  /* Passkreuze. Sie laufen mit der Seite, weichen dem Text aus und
-     faerben sich unter dem Zeiger orange. */
-  var c = d.getElementById('feld'), k = c.getContext && c.getContext('2d');
-  if (!k) return;
-  var night = d.querySelector('.night'), orange = d.querySelector('.orange'),
-      W, H, dpr, g, ink, px = -9999, py = -9999, tx = px, ty = py, ptr = false, raf = 0, zones;
-  function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function size(){ W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); g = W <= 860 ? 96 : 114;
-    c.width = W * dpr; c.height = H * dpr; ink = getComputedStyle(d.documentElement).getPropertyValue('--ink').trim() || '#15100A';
-    zones = [].slice.call(d.querySelectorAll('h1,.lead,.l>div,.night h2,.orange h2,.orange p,footer span,footer nav')); }
-  function draw(){
-    var sy = scrollY, n = night.getBoundingClientRect(), o = orange.getBoundingClientRect(), ex = [];
-    k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, H);
-    tx += (px - tx) * .2; ty += (py - ty) * .2;
-    zones.forEach(function(el){ var r = el.getBoundingClientRect(); if (r.width && r.bottom > -90 && r.top < H + 90) ex.push(r); });
-    for (var r = Math.ceil(sy / g), Y; (Y = r * g - sy) < H; r++){
-      for (var i = 1, X; (X = i * g) < W; i++){
-        for (var f = 1, j = 0; j < ex.length; j++){ var b = ex[j],
-          dx = Math.max(b.left - 22 - X, 0, X - b.right - 22), dy = Math.max(b.top - 22 - Y, 0, Y - b.bottom - 22);
-          f = Math.min(f, cl(Math.sqrt(dx * dx + dy * dy) / 70)); }
-        if (!f) continue;
-        var onO = Y >= o.top && Y < o.bottom, onN = Y >= n.top && Y < n.bottom,
-            col = onO || onN ? '#fff' : ink, a = onO ? .34 : onN ? .24 : .17, h = 3.5;
-        if (ptr){ var dd = Math.sqrt((X - tx) * (X - tx) + (Y - ty) * (Y - ty)); if (dd < 190){ var q = 1 - dd / 190;
-          if (!onO) col = '#E0741E'; a += (1 - a) * q; h += 2.5 * q; } }
-        k.globalAlpha = a * f; k.fillStyle = col; k.fillRect(X - h, Y - .5, h * 2, 1); k.fillRect(X - .5, Y - h, 1, h * 2);
-      }
-    }
-    k.globalAlpha = 1;
-  }
-  function tick(){ raf = 0; draw(); if (Math.abs(tx - px) + Math.abs(ty - py) > .6) raf = requestAnimationFrame(tick); }
-  function ask(){ if (!raf) raf = requestAnimationFrame(tick); }
-  size(); d.documentElement.classList.add('feld');
-  addEventListener('scroll', ask, {passive:true});
-  addEventListener('resize', function(){ size(); ask(); });
-  if (!calm && matchMedia('(hover: hover)').matches){
-    addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!ptr){ ptr = true; tx = px; ty = py; } ask(); }, {passive:true});
-    d.documentElement.addEventListener('pointerleave', function(){ ptr = false; px = tx; py = ty; ask(); });
-  }
-  var mq = matchMedia('(prefers-color-scheme: dark)'), re = function(){ size(); ask(); };
-  mq.addEventListener ? mq.addEventListener('change', re) : mq.addListener(re);
-  ask();
+  /* Unter dem Zeiger faerben sich die Kreuze der Tafel */
+  if (!calm && matchMedia('(hover: hover)').matches){ var jetzt = null;
+    addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; var t = e.target.closest ? e.target.closest('.tafel') : null;
+      if (t !== jetzt){ if (jetzt) jetzt.classList.remove('zeig'); jetzt = t; if (t) t.classList.add('zeig'); }
+      if (t){ var r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); } }, {passive:true});
+    root.addEventListener('pointerleave', function(){ if (jetzt) jetzt.classList.remove('zeig'); jetzt = null; }); }
 })();
 </script>
 </body>
