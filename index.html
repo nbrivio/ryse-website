@@ -74,7 +74,19 @@ a{color:inherit;text-decoration:none}
 @media (hover:hover){.btn:hover{background:var(--deep)}}
 .idx{font-size:var(--fs-label);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--primary-text);
   display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.idx::before{content:"";width:26px;height:1px;background:var(--primary)}
+.idx::before{content:"";width:26px;height:1px;background:var(--primary);flex:none}
+.idx i{flex:1;height:1px;background:var(--line)}
+.idx em{font-style:normal;color:var(--muted);letter-spacing:.04em;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Das Feld: ein Raster aus dem Ryse-Pfeil, liegt ueber den Flaechen und unter dem Text */
+#feld{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
+.feld #feld{display:block}
+.show,.night>*,.orange>*,footer{position:relative;z-index:2}
+/* Ohne Skript: ein ruhiger Punktraster-Hof hinter dem Geraet */
+.stick::before{content:"";position:absolute;inset:-12% -75%;z-index:-1;opacity:.55;
+  background:radial-gradient(circle at 2px 2px,var(--primary) 1.7px,transparent 2.2px) 0 0/19px 19px;
+  -webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}
+.feld .stick::before{display:none}
 
 /* Kopfzeile: ueber dem Hero frei, beim Scrollen eine Pille */
 header.nav{position:fixed;inset:0 0 auto 0;z-index:60}
@@ -256,13 +268,19 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .files .it::before{content:attr(data-t);font-size:.6rem;font-weight:600;color:var(--primary-text);border:1px solid currentColor;border-radius:4px;padding:5px 5px;align-self:center}
 .files .it b{flex:1}
 
+/* Schwarzer Atemraum: der Satz fuellt sich beim Scrollen Wort fuer Wort */
+.night{background:#000;text-align:center;padding:clamp(150px,24vw,300px) 28px}
+.night h2{color:#fff;font-size:var(--fs-statement);line-height:.98;letter-spacing:-.04em;max-width:none}
+.night h2>span{display:block}
+.night h2 em{font-style:normal;color:#F08A3C}
+.night .w{opacity:.24;transition:opacity .3s linear}
+.night .w.on{opacity:1}
 /* Orange Flaeche */
-.orange{background:linear-gradient(165deg,#DF6417,#C24F0D 50%,#9C370A);text-align:center;padding:clamp(110px,16vw,200px) 28px}
+.orange{background:linear-gradient(165deg,#DF6417,#C24F0D 50%,#9C370A);text-align:center;padding:clamp(150px,18vw,230px) 28px clamp(110px,14vw,180px)}
 .orange h2{color:#fff;font-size:var(--fs-statement);line-height:.98;letter-spacing:-.04em;max-width:none}
-.orange h2 span{display:block}
-.orange .btn{background:#fff;color:#15100A;margin-top:clamp(36px,5vw,60px)}
+.orange p{color:#fff;font-size:var(--fs-lead);font-weight:500;margin-top:22px}
+.orange .btn{background:#fff;color:#15100A;margin-top:clamp(32px,4vw,48px)}
 @media (hover:hover){.orange .btn:hover{background:#FFF0E4}}
-.orange small{display:block;margin-top:18px;color:#fff;font-size:1.0625rem;font-weight:500}
 
 footer{padding:56px 28px 40px;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;font-size:var(--fs-small);color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 8px}
@@ -277,12 +295,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   .cell{position:relative;z-index:2;justify-content:flex-end}
   .cell.row1{min-height:0;padding-top:calc(var(--header-h) + 36px);grid-row:1}
   .r.row1{grid-row:2;padding-top:18px}
-  .gap{display:block;grid-row:3;height:calc(var(--ph) + 40px)}
+  .gap{display:block;grid-column:1;grid-row:3;height:calc(var(--ph) + 40px)}
   .stage{grid-column:1;grid-row:3 / span 7;display:flex;justify-content:center}
   .stick{top:calc(var(--header-h) + 14px);padding-bottom:0;height:max-content}
   .l.row2{grid-row:4}.l.row3{grid-row:5}.l.row4{grid-row:6}.l.row5{grid-row:7}.l.row6{grid-row:8}.l.row7{grid-row:9}
   .r:not(.row1){display:none}
-  .l:not(.row1)>div{background:var(--bone);box-shadow:0 -34px 30px var(--bone);position:sticky;bottom:0;padding:8px 0 calc(28px + env(safe-area-inset-bottom,0px));min-height:calc(100svh - var(--header-h) - var(--ph) - 30px)}
+  .l:not(.row1)>div{background:var(--bone);box-shadow:0 -34px 30px var(--bone);position:sticky;bottom:0;margin:0 -20px;padding:8px 20px calc(28px + env(safe-area-inset-bottom,0px));min-height:calc(100svh - var(--header-h) - var(--ph) - 30px)}
   .cell p{margin-top:14px}.idx{margin-bottom:14px}
   header.nav.scrolled .nav-in{margin:8px 12px 0;height:52px}
   .nav-in{padding:0 20px}.nav-in img{height:30px}
@@ -304,6 +322,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
+<canvas id="feld" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 11.6 5 17 9.2M6 10v8.2c0 .5.4.8.8.8h10.4c.4 0 .8-.3.8-.8V12"/><path d="M10 19v-4h4v4"/><circle cx="19.3" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
@@ -339,7 +358,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   <div class="gap"></div>
 
   <section class="cell l row2 beat" data-step="1" aria-labelledby="b1"><div>
-    <span class="idx">01 Offerte</span>
+    <span class="idx">01 Offerte<i></i><em>OFR-2026-010</em></span>
     <h2 id="b1">Offerte in zwei Minuten.</h2>
     <p>Kunde wählen, Leistungen aus dem Katalog antippen, senden. Noch auf der Baustelle, bevor es sich jemand anders überlegt.</p>
   </div></section>
@@ -351,7 +370,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div></div>
 
   <section class="cell l row3 beat" data-step="2" aria-labelledby="b2"><div>
-    <span class="idx">02 Rechnung</span>
+    <span class="idx">02 Rechnung<i></i><em>RG-2026-027</em></span>
     <h2 id="b2">Ein Tipp, und sie ist die Rechnung.</h2>
     <p>Zugesagt? Aus der Offerte wird die Rechnung. Kunde, Positionen und MWST sind schon da, der Schweizer Zahlteil auch.</p>
   </div></section>
@@ -365,7 +384,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div></div>
 
   <section class="cell l row4 beat" data-step="3" aria-labelledby="b3"><div>
-    <span class="idx">03 Senden</span>
+    <span class="idx">03 Senden<i></i><em>30.12.2026</em></span>
     <h2 id="b3">Raus damit.</h2>
     <p>Per E-Mail oder Nachricht, das PDF hängt an. Empfänger, Betreff und Text stehen bereit, du tippst nur noch auf Senden.</p>
   </div></section>
@@ -375,7 +394,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div></div>
 
   <section class="cell l row5 beat" data-step="4" aria-labelledby="b4"><div>
-    <span class="idx">04 Zahlung</span>
+    <span class="idx">04 Zahlung<i></i><em>CHF 1'113.45</em></span>
     <h2 id="b4">Bezahlt ist bezahlt.</h2>
     <p>Ein Tipp, wenn das Geld da ist. Was offen bleibt, siehst du sofort. Die Zahlungserinnerung ist einen Knopf entfernt.</p>
   </div></section>
@@ -385,7 +404,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div></div></div>
 
   <section class="cell l row6 beat" data-step="5" aria-labelledby="b5"><div>
-    <span class="idx">05 Finanzen</span>
+    <span class="idx">05 Finanzen<i></i><em>Dez CHF 2'398</em></span>
     <h2 id="b5">Du weisst, wo du stehst.</h2>
     <p>Jede bezahlte Rechnung landet in deinen Finanzen. Monat für Monat, Kunde für Kunde, ohne Tabelle.</p>
   </div></section>
@@ -410,7 +429,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div></div>
 
   <section class="cell l row7 beat" data-step="6" aria-labelledby="b6"><div>
-    <span class="idx">06 Abschluss</span>
+    <span class="idx">06 Abschluss<i></i><em>Q4 2026</em></span>
     <h2 id="b6">Die Treuhand bekommt ein Paket.</h2>
     <p>Ende Jahr ein ZIP mit allen Rechnungen und Zahlen. Die MWST-Abrechnung pro Quartal als PDF. Geteilt in einem Tipp.</p>
   </div></section>
@@ -531,10 +550,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div></div></div></div>
 </div>
 
-<section class="orange" aria-labelledby="st">
-  <h2 id="st"><span>Weniger Papier.</span><span>Mehr Geschäft.</span></h2>
+<section class="night" aria-labelledby="st">
+  <h2 id="st"><span>Weniger Papier.</span><span>Mehr <em>Geschäft.</em></span></h2>
+</section>
+<section class="orange" aria-labelledby="cta">
+  <h2 id="cta">14 Tage gratis.</h2>
+  <p>Danach CHF 15 im Monat. Jederzeit kündbar.</p>
   <a class="btn" href="https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754">Im App Store laden</a>
-  <small>14 Tage gratis, danach CHF 15 im Monat.</small>
 </section>
 </main>
 
@@ -546,7 +568,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <script>
 (function(){
   window.__ryse = true;
-  var d = document, stage = d.querySelector('.stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d = document, stage = d.querySelector('.stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, welle = function(){};
 
   /* Kopfzeile */
   var nav = d.querySelector('header.nav');
@@ -558,7 +580,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   function pick(){
     var mid = innerHeight * (innerWidth <= 860 ? .68 : .55), step = 0;
     beats.forEach(function(b){ if (b.getBoundingClientRect().top < mid) step = +b.dataset.step; });
-    if (stage.dataset.step != step) stage.dataset.step = step;
+    if (stage.dataset.step != step){ stage.dataset.step = step; welle(); }
   }
   addEventListener('scroll', pick, {passive:true}); addEventListener('resize', pick); pick();
 
@@ -574,6 +596,95 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   cards.forEach(function(c, k){ c.addEventListener('click', function(){ auto = false; clearInterval(t); open(k); }); });
   setTimeout(function(){ stage.classList.remove('boot'); }, calm ? 0 : 1100);
   if (auto) t = setInterval(function(){ if (auto && stage.dataset.step == 0 && !d.hidden) open((i + 1) % cards.length); }, 2800);
+
+  /* Der Satz im schwarzen Raum fuellt sich Wort fuer Wort. */
+  var st = d.getElementById('st'), words = [];
+  (function split(n){ [].slice.call(n.childNodes).forEach(function(c){
+    if (c.nodeType === 3){ var f = d.createDocumentFragment(); c.nodeValue.split(/(\s+)/).forEach(function(w){
+      if (!w.trim()){ f.appendChild(d.createTextNode(w)); return; } var s = d.createElement('span'); s.className = 'w'; s.textContent = w; words.push(s); f.appendChild(s); });
+      n.replaceChild(f, c); } else split(c); }); })(st);
+  function fill(){ var r = st.getBoundingClientRect(), q = calm ? 1 : Math.max(0, Math.min(1, (innerHeight * .92 - r.top) / (innerHeight * .5)));
+    words.forEach(function(w, n){ w.classList.toggle('on', n < Math.ceil(q * words.length)); }); }
+  addEventListener('scroll', fill, {passive:true}); fill();
+
+  /* Das Feld. Jede Zelle traegt den Ryse-Pfeil, seine Groesse ist die Helligkeit.
+     Hinter dem Geraet geht eine Scheibe auf, der Zeiger hebt das Feld an,
+     jeder Schritt schickt eine Welle nach oben rechts, und die Flaechen
+     loesen sich an ihrer Kante in Pfeile auf. */
+  var c = d.getElementById('feld'), k = c.getContext && c.getContext('2d');
+  if (!k || !window.Path2D) return;
+  var P = new Path2D(d.querySelector('#i-mark path').getAttribute('d')), S, ink;
+  function sprite(col){ var s = d.createElement('canvas'); s.width = s.height = 96; var q = s.getContext('2d');
+    q.fillStyle = col; q.setTransform(.74, 0, 0, .74, 48 - 87.4 * .74, 48 - 203.8 * .74); q.fill(P); return s; }
+  function tints(){ var cs = getComputedStyle(d.documentElement); ink = cs.getPropertyValue('--ink').trim() || '#15100A';
+    S = {o:sprite('#E0741E'), d:sprite('#8E3107'), k:sprite('#000'), b:sprite(cs.getPropertyValue('--bone').trim() || '#FFFCF8')}; }
+  var phone = d.querySelector('.phone'), show = d.querySelector('.show'), night = d.querySelector('.night'), orange = d.querySelector('.orange'),
+      W, H, dpr, g, px = -9999, py = -9999, tx = px, ty = py, ptr = false, t0 = performance.now(), w0 = -9999, raf = 0, until = 0, zones;
+  function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ez(v){ return v * v * (3 - 2 * v); }
+  function hash(i, r){ var n = (i * 374761393 + r * 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
+  function size(){ W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); g = W <= 860 ? 15 : 19;
+    c.width = W * dpr; c.height = H * dpr;
+    zones = [].slice.call(d.querySelectorAll(W <= 860 ? 'h1,.lead,.night h2,.orange h2,.orange p' : 'h1,.lead,.l>div,.night h2,.orange h2,.orange p')); }
+  function draw(now){
+    var sy = scrollY, ph = phone.getBoundingClientRect(), sh = show.getBoundingClientRect(), n = night.getBoundingClientRect(), o = orange.getBoundingClientRect();
+    k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, H);
+    var e = calm ? .6 : ez(cl(-sh.top / Math.max(1, sh.height - H))),
+        R = W <= 860 ? W * .75 : Math.min(W * .4, H * .6), cx = ph.left + ph.width / 2,
+        cy = ph.bottom + (ph.top + ph.height / 2 - ph.bottom) * e,
+        intro = calm ? 1 : ez(cl((now - t0) / 1500)), wv = (now - w0) / 1100,
+        front = !calm && wv >= 0 && wv < 1 ? -260 + (W + H + 520) * ez(wv) : null,
+        ncx = W / 2, ncy = n.top + n.height / 2, ocy = o.top + o.height / 2, nR = Math.max(W, H) * .62, ex = [];
+    tx += (px - tx) * .2; ty += (py - ty) * .2;
+    zones.forEach(function(el){ var r = el.getBoundingClientRect(); if (r.width && r.bottom > -90 && r.top < H + 90) ex.push(r); });
+    function calmAt(X, Y){ for (var f = 1, j = 0; j < ex.length; j++){ var r = ex[j],
+        dx = Math.max(r.left - 22 - X, 0, X - r.right - 22), dy = Math.max(r.top - 22 - Y, 0, Y - r.bottom - 22);
+        f = Math.min(f, cl(Math.sqrt(dx * dx + dy * dy) / 70)); } return f; }
+    for (var r = Math.floor(sy / g), Y; (Y = r * g + g / 2 - sy) < H + g; r++){
+      for (var i = 0, X; (X = i * g + g / 2) < W + g; i++){
+        var v, sp = S.o, hard = false, dd, q, up;
+        if (Y >= o.top && Y < o.bottom){
+          dd = Math.sqrt((X - ncx) * (X - ncx) + (Y - ocy) * (Y - ocy)); sp = S.d; v = .2 + .5 * cl(1 - dd / nR);
+          q = (Y - o.top) / 120; if (q < 1){ sp = S.k; v = (1 - q) * (1 - q) * 1.05; hard = true; }
+        } else if (Y >= n.top && Y < n.bottom){
+          dd = Math.sqrt((X - ncx) * (X - ncx) + (Y - ncy) * (Y - ncy)); v = Math.pow(cl(1 - dd / nR), 1.2) * .95;
+          up = cl(1 - (o.top - Y) / 240); if (up * up > v){ v = up * up * 1.05; hard = true; }
+          q = (Y - n.top) / 120; if (q < 1 && (1 - q) * (1 - q) > v){ sp = S.b; v = (1 - q) * (1 - q) * 1.05; hard = true; }
+        } else {
+          dd = Math.sqrt((X - cx) * (X - cx) + (Y - cy) * (Y - cy)); v = Math.pow(cl((R - dd) / (R * .8)), 1.3) * intro;
+          if (front !== null){ q = X + (H - Y) - front; v += .36 * Math.exp(-q * q / 26000); }
+          up = Y < n.top ? cl(1 - (n.top - Y) / 240) : 0; if (up * up > v){ sp = S.k; v = up * up * 1.05; hard = true; }
+        }
+        if (ptr){ dd = Math.sqrt((X - tx) * (X - tx) + (Y - ty) * (Y - ty)); if (dd < 190){ q = 1 - dd / 190; v += .5 * q * q; } }
+        if (v < .06) continue;
+        if (!hard) v *= calmAt(X, Y) * (.84 + .32 * hash(i, r));
+        if (v < .06) continue;
+        q = g * 1.24 * Math.min(v, 1.06);
+        k.globalAlpha = sp === S.o ? Math.min(1, .28 + .72 * v) : 1;
+        k.drawImage(sp, X - q / 2, Y - q / 2, q, q);
+      }
+    }
+    /* Passkreuze wie auf einem Druckbogen, nur auf dem hellen Grund */
+    k.fillStyle = ink;
+    for (r = Math.ceil(sy / (g * 6)); (Y = r * g * 6 - sy) < H; r++){
+      if (Y > n.top - 240) break;
+      for (i = 1; (X = i * g * 6) < W; i++){ k.globalAlpha = .17 * calmAt(X, Y); k.fillRect(X - 3.5, Y - .5, 7, 1); k.fillRect(X - .5, Y - 3.5, 1, 7); }
+    }
+    k.globalAlpha = 1;
+  }
+  function tick(now){ raf = 0; draw(now); if (now < until || Math.abs(tx - px) + Math.abs(ty - py) > .6) raf = requestAnimationFrame(tick); }
+  function ask(ms){ until = Math.max(until, performance.now() + (ms || 0)); if (!raf) raf = requestAnimationFrame(tick); }
+  tints(); size(); d.documentElement.classList.add('feld');
+  welle = function(){ if (!calm){ w0 = performance.now(); ask(1150); } };
+  addEventListener('scroll', function(){ ask(0); }, {passive:true});
+  addEventListener('resize', function(){ size(); ask(0); });
+  if (!calm && matchMedia('(hover: hover)').matches){
+    addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!ptr){ ptr = true; tx = px; ty = py; } ask(0); }, {passive:true});
+    d.documentElement.addEventListener('pointerleave', function(){ px = -9999; py = -9999; ptr = false; ask(0); });
+  }
+  var mq = matchMedia('(prefers-color-scheme: dark)'), re = function(){ tints(); ask(0); };
+  mq.addEventListener ? mq.addEventListener('change', re) : mq.addListener(re);
+  ask(1600);
 })();
 </script>
 </body>
