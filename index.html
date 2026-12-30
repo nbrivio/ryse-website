@@ -26,14 +26,16 @@
 <meta name="twitter:image" content="https://ryse-solutions.ch/og-image.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Setzt .js und nimmt es wieder weg, falls das Hauptskript sich nicht meldet. */
 (function(d){var h=d.documentElement;h.classList.add('js');
 addEventListener('load',function(){setTimeout(function(){if(!window.__ryse)h.classList.remove('js')},1500)})})(document);
 </script>
 <style>
+/* Inter traegt die Seite. Plus Jakarta Sans bleibt im Geraet, weil die App so gesetzt ist. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter-latin-var.woff2') format('woff2')}
+@font-face{font-family:'Inter fallback';src:local('Arial');size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2')}
@@ -41,7 +43,8 @@ addEventListener('load',function(){setTimeout(function(){if(!window.__ryse)h.cla
   --primary:#E0741E; --primary-text:#A6420B; --deep:#C2500F;
   --ink:#15100A; --bone:#FFFCF8; --stone:#FBF2E8; --card:#FFFFFF;
   --text:#4A3B2D; --muted:#7B6D60; --line:rgba(21,16,10,.12);
-  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,system-ui,'Helvetica Neue',Arial,sans-serif;
+  --font:'Inter','Inter fallback',-apple-system,BlinkMacSystemFont,system-ui,'Helvetica Neue',Arial,sans-serif;
+  --font-app:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;
   --fs-h1:clamp(2.65rem,4.7vw,4.6rem);
   --fs-h2:clamp(2.1rem,1.2rem + 2.4vw,3.25rem);
   --fs-statement:clamp(2.75rem,7.2vw,7rem);
@@ -60,9 +63,9 @@ addEventListener('load',function(){setTimeout(function(){if(!window.__ryse)h.cla
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-padding-block-start:calc(var(--header-h) + 1rem);-webkit-text-size-adjust:100%}
 body{font-family:var(--font);background:var(--bone);color:var(--text);font-size:var(--fs-body);line-height:1.6;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;text-wrap:pretty}
-h1,h2{color:var(--ink);font-weight:500;letter-spacing:-.03em;line-height:1;text-wrap:balance}
-h1{font-size:var(--fs-h1);line-height:.96;letter-spacing:-.035em}
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;text-wrap:pretty;font-optical-sizing:auto;font-feature-settings:'ss03','cv11'}
+h1,h2{color:var(--ink);font-weight:550;letter-spacing:-.028em;line-height:1.03;text-wrap:balance}
+h1{font-size:var(--fs-h1);line-height:1;letter-spacing:-.03em}
 h2{font-size:var(--fs-h2)}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--primary);color:#fff}
@@ -72,7 +75,7 @@ a{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:.98rem;min-height:48px;padding:13px 26px;border-radius:999px;
   background:var(--primary-text);color:#fff;transition:background .2s var(--ease),transform .2s var(--ease)}
 @media (hover:hover){.btn:hover{background:var(--deep)}}
-.idx{font-size:var(--fs-label);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--primary-text);
+.idx{font-size:var(--fs-label);font-weight:560;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-text);
   display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .idx::before{content:"";width:26px;height:1px;background:var(--primary);flex:none}
 .idx i{flex:1;height:1px;background:var(--line)}
@@ -107,17 +110,24 @@ html:not(.js) .nav-cta{opacity:1;visibility:visible}
 .gap{display:none}
 .lead{font-size:var(--fs-lead);color:var(--text);max-width:19em;margin-bottom:28px}
 .cell p{max-width:23em;margin-top:22px}
-.cell h2{max-width:11ch}
+.cell h2{max-width:13ch}
 
 /* Auftritt: Inhalt bleibt ohne Skript sichtbar */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
 /* ---------- Das Geraet ---------- */
-.phone{width:var(--pw);height:var(--ph);font-size:calc(var(--pw) / 39);position:relative;border-radius:5.8em;background:#1b1714;padding:1em;
-  box-shadow:0 0 0 .12em #3a332d inset,0 4em 7em -2em rgba(120,60,20,.35),0 1.4em 3em rgba(21,16,10,.16);color:#1A1612;line-height:1.25;user-select:none}
-.glass{position:relative;width:100%;height:100%;border-radius:4.9em;overflow:hidden;background:#FAF6F2}
-.island{position:absolute;top:1.1em;left:50%;width:11.2em;height:3.2em;margin-left:-5.6em;border-radius:2em;background:#000;z-index:9}
+.phone{width:var(--pw);height:var(--ph);font-size:calc(var(--pw) / 39);font-family:var(--font-app);font-feature-settings:normal;position:relative;border-radius:6.4em;padding:.66em;color:#1A1612;line-height:1.25;user-select:none;
+  /* Titanrahmen: Lichtkanten links und rechts, eine feine Fase innen */
+  background:linear-gradient(100deg,#6d675f 0%,#e2ddd5 5%,#a8a299 16%,#bdb7ae 50%,#9a948b 84%,#e6e1d9 95%,#6a645c 100%);
+  box-shadow:inset 0 0 0 .09em rgba(255,255,255,.55),inset 0 0 .5em rgba(40,30,20,.45),0 5em 8em -2.4em rgba(120,60,20,.4),0 1.6em 3.2em rgba(21,16,10,.18),0 .2em .5em rgba(21,16,10,.2)}
+/* Tasten: links Aktion und Lautstaerke, rechts Seitentaste */
+.phone::before,.phone::after{content:"";position:absolute;z-index:-1;width:.5em;border-radius:.2em}
+.phone::before{left:-.24em;top:14.2em;height:19.6em;background:linear-gradient(#8f8980,#8f8980) 0 0/100% 3.2em no-repeat,linear-gradient(#8f8980,#8f8980) 0 6.4em/100% 5.6em no-repeat,linear-gradient(#8f8980,#8f8980) 0 14em/100% 5.6em no-repeat}
+.phone::after{right:-.24em;top:23.5em;height:9.2em;background:#8f8980}
+.glass{position:relative;width:100%;height:100%;border-radius:5.75em;border:.64em solid #060505;overflow:hidden;background:#FAF6F2;box-shadow:0 0 0 .1em #2b2622}
+.island{position:absolute;top:1em;left:50%;width:11em;height:3.2em;margin-left:-5.5em;border-radius:2em;background:#000;z-index:9}
+.island::after{content:"";position:absolute;right:.95em;top:50%;width:1.1em;height:1.1em;margin-top:-.55em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a3a66 0,#0c1122 45%,#000 70%)}
 .sb{position:absolute;inset:0 0 auto 0;height:5.4em;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:.6em 3.2em 0 3.6em}
 .sb b{font-size:1.55em;font-weight:600}
 .sb svg{width:6.4em;height:1.3em}
@@ -268,14 +278,14 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 
 /* Schwarzer Atemraum: der Satz fuellt sich beim Scrollen Wort fuer Wort */
 .night{background:#000;text-align:center;padding:clamp(150px,24vw,300px) 28px}
-.night h2{color:#fff;font-size:var(--fs-statement);line-height:.98;letter-spacing:-.04em;max-width:none}
+.night h2{color:#fff;font-size:var(--fs-statement);line-height:1;letter-spacing:-.035em;max-width:none}
 .night h2>span{display:block}
 .night h2 em{font-style:normal;color:#F08A3C}
 .night .w{opacity:.24;transition:opacity .3s linear}
 .night .w.on{opacity:1}
 /* Orange Flaeche */
 .orange{background:linear-gradient(165deg,#DF6417,#C24F0D 50%,#9C370A);text-align:center;padding:clamp(150px,18vw,230px) 28px clamp(110px,14vw,180px)}
-.orange h2{color:#fff;font-size:var(--fs-statement);line-height:.98;letter-spacing:-.04em;max-width:none}
+.orange h2{color:#fff;font-size:var(--fs-statement);line-height:1;letter-spacing:-.035em;max-width:none}
 .orange p{color:#fff;font-size:var(--fs-lead);font-weight:500;margin-top:22px}
 .orange .btn{background:#fff;color:#15100A;margin-top:clamp(32px,4vw,48px)}
 @media (hover:hover){.orange .btn:hover{background:#FFF0E4}}
