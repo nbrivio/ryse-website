@@ -132,10 +132,16 @@ html:not(.js) .nav-cta{opacity:1;visibility:visible}
 
 /* Buehne: drei Spalten, das Geraet bleibt in der Mitte stehen */
 .show{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(28px,5vw,88px);max-width:1280px;margin:0 auto;padding:0 28px}
-.stage{grid-column:2;grid-row:2 / span 4}
+.stage{grid-column:2;grid-row:2 / span 5}
+/* Der letzte Schritt bekommt Luft, bevor die naechste Tafel kommt */
+.show::after{content:"";grid-column:1 / -1;grid-row:6;height:26svh}
 .stick{position:sticky;top:calc(50svh - var(--ph) / 2 + 24px);padding-bottom:8svh}
-.cell{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.l{grid-column:1}.r{grid-column:3;align-items:flex-start}
+.beat,.bl{display:contents}
+.kopf,.text{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.kopf{grid-column:1}.text{grid-column:3}
+.row2 .kopf,.row2 .text{grid-row:3}.row3 .kopf,.row3 .text{grid-row:4}.row4 .kopf,.row4 .text{grid-row:5}
+.kopf h2{max-width:13ch}
+.text p{max-width:21em;font-size:clamp(1.0625rem,.95rem + .4vw,1.25rem);line-height:1.5}
 .row2{grid-row:3}.row3{grid-row:4}.row4{grid-row:5}
 /* Nach dem Auftakt steht das Geraet einen Moment allein, dann beginnt der Ablauf */
 .gap{grid-column:2;grid-row:2;height:42svh}
@@ -149,8 +155,6 @@ html:not(.js) .nav-cta{opacity:1;visibility:visible}
 .hero>:nth-child(2){transition-delay:.12s}.hero>:nth-child(3){transition-delay:.24s}
 .phone{transition:opacity 1s var(--ease) .3s,transform 1.3s var(--ease) .3s}
 .js .stage:not(.up) .phone{opacity:0;transform:translateY(56px)}
-.cell p{max-width:23em;margin-top:22px}
-.cell h2{max-width:13ch}
 
 /* Auftritt: Inhalt bleibt ohne Skript sichtbar */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -274,9 +278,6 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .fly .it b{font-weight:500}.fly .it span{color:var(--muted);white-space:nowrap}
 .fly{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 @media (hover:hover){.fly:hover{transform:translateY(-4px)}}
-.bubble{background:#E9E9EB;color:#15100A;border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:.9rem}
-.bubble .pdf{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.82rem}
-.bubble .pdf::before{content:"PDF";font-size:.6rem;font-weight:600;color:#A6420B;border:1px solid currentColor;border-radius:4px;padding:6px 4px}
 .files .it::before{content:attr(data-t);font-size:.6rem;font-weight:600;color:var(--primary-text);border:1px solid currentColor;border-radius:4px;padding:5px 5px;align-self:center}
 .files .it b{flex:1}
 
@@ -383,14 +384,17 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   .monate{font-size:.62rem}
   .abschluss .fly{justify-self:start}
   footer{padding-left:20px;padding-right:20px}
-  .l,.r{grid-column:1}
-  .cell{position:relative;z-index:2;justify-content:flex-end}
+  .beat{display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;position:relative;z-index:2;grid-column:1}
+  .kopf,.text{display:block;min-height:0}
+  .show::after{height:10svh}
   .gap{grid-column:1;height:calc(var(--ph) + 40px)}
   .stage{grid-column:1;display:flex;justify-content:center}
   .stick{top:calc(var(--header-h) + 14px);padding-bottom:0;height:max-content}
-  .r{display:none}
-  .l>div{background:var(--bone);box-shadow:0 -34px 30px var(--bone);position:sticky;bottom:0;margin:0 -20px;padding:8px 20px calc(28px + env(safe-area-inset-bottom,0px));min-height:calc(100svh - var(--header-h) - var(--ph) - 30px)}
-  .cell p{margin-top:14px}.idx{margin-bottom:14px}
+  .bl{display:block;background:var(--bone);box-shadow:0 -34px 30px var(--bone);position:sticky;bottom:0;margin:0 -20px;padding:8px 20px calc(28px + env(safe-area-inset-bottom,0px));min-height:calc(100svh - var(--header-h) - var(--ph) - 30px)}
+  .text p{margin-top:14px;max-width:none}.idx{margin-bottom:14px}
+  /* Am Telefon steht immer nur der Text des laufenden Schritts */
+  .js .bl{transition:opacity .35s var(--ease)}
+  .js .beat:not(.jetzt) .bl{opacity:0}
   header.nav.scrolled .nav-in{margin:8px 12px 0;height:52px}
   .nav-in{padding:0 20px}.nav-in img{height:30px}
 }
@@ -447,39 +451,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   </div>
   <div class="gap"></div>
 
-  <section class="cell l row2 beat" id="s1" data-step="1" aria-labelledby="b1"><div>
-    <span class="idx">01 Offerte<i></i><em>OFR-2026-010</em></span>
-    <h2 id="b1">Offerte in zwei Minuten.</h2>
-    <p>Kunde wählen, Leistungen aus dem Katalog antippen, senden. Noch auf der Baustelle, bevor es sich jemand anders überlegt.</p>
+  <section class="beat row2" id="s1" data-step="1" aria-labelledby="b1"><div class="bl">
+    <div class="kopf"><span class="idx">01 Offerte<i></i><em>OFR-2026-010</em></span><h2 id="b1">Offerte in zwei Minuten.</h2></div>
+    <div class="text"><p>Kunde wählen, Leistungen aus dem Katalog antippen, senden. Noch auf der Baustelle, bevor es sich jemand anders überlegt.</p></div>
   </div></section>
-  <div class="cell r row2" aria-hidden="true"><div class="fly rv">
-    <span class="cap2">Aus deinem Katalog</span>
-    <div class="it"><b>Flyer A5</b><span>CHF 380.00</span></div>
-    <div class="it"><b>Fotografie, Halbtag</b><span>CHF 650.00</span></div>
-    <div class="it"><b>Website-Pflege</b><span>CHF 120.00</span></div>
-  </div></div>
-
-  <section class="cell l row3 beat" id="s2" data-step="2" aria-labelledby="b2"><div>
-    <span class="idx">02 Rechnung<i></i><em>RG-2026-027</em></span>
-    <h2 id="b2">Ein Tipp, und sie ist die Rechnung.</h2>
-    <p>Zugesagt? Aus der Offerte wird die Rechnung. Kunde, Positionen und MWST sind schon da, der Schweizer Zahlteil auch.</p>
+  <section class="beat row3" id="s2" data-step="2" aria-labelledby="b2"><div class="bl">
+    <div class="kopf"><span class="idx">02 Rechnung<i></i><em>RG-2026-027</em></span><h2 id="b2">Ein Tipp, und sie ist die Rechnung.</h2></div>
+    <div class="text"><p>Zugesagt? Aus der Offerte wird die Rechnung. Kunde, Positionen und MWST sind schon da.</p></div>
   </div></section>
-  <div class="cell r row3" aria-hidden="true"><div class="fly rv">
-    <span class="cap2">Aus Offerte wird Rechnung</span>
-    <div class="it"><b>OFR-2026-010</b><span>Akzeptiert</span></div>
-    <div class="it"><b>RG-2026-027</b><span>Entwurf</span></div>
-    <div class="it"><b>2 Positionen, MWST</b><span>CHF 1'113.45</span></div>
-  </div></div>
-
-  <section class="cell l row4 beat" id="s3" data-step="3" aria-labelledby="b3"><div>
-    <span class="idx">03 Senden<i></i><em>30.12.2026</em></span>
-    <h2 id="b3">Raus damit.</h2>
-    <p>Per E-Mail oder Nachricht, das PDF hängt an. Empfänger, Betreff und Text stehen bereit, du tippst nur noch auf Senden.</p>
+  <section class="beat row4" id="s3" data-step="3" aria-labelledby="b3"><div class="bl">
+    <div class="kopf"><span class="idx">03 Senden<i></i><em>30.12.2026</em></span><h2 id="b3">Raus damit.</h2></div>
+    <div class="text"><p>Per E-Mail oder Nachricht, das PDF hängt an. Empfänger, Betreff und Text stehen bereit, du tippst nur noch auf Senden.</p></div>
   </div></section>
-  <div class="cell r row4" aria-hidden="true"><div class="fly rv" style="border:0;background:none;box-shadow:none;padding:0">
-    <div class="bubble">Guten Tag Sarah Meier<br><br>Im Anhang finden Sie die Rechnung RG-2026-027 über CHF 1'113.45, zahlbar bis 30.01.2027.
-      <div class="pdf">Rechnung-RG-2026-027.pdf</div></div>
-  </div></div>
 
   <!-- Das Geraet ist Schmuck: der Inhalt steht in den Abschnitten daneben. -->
   <div class="stage boot" aria-hidden="true"><div class="stick"><div class="phone"><div class="glass">
@@ -683,7 +666,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   function ort(el){ var t = el.closest('.tafel'), y = 0; for (var n = el; n && n !== t; n = n.offsetParent) y += n.offsetTop; return tafelOben(t) + y; }
   function hin(y){ scrollTo({top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth'}); }
   marks.forEach(function(a, i){ a.addEventListener('click', function(e){ var z = ziele[i]; e.preventDefault();
-    hin(z.classList.contains('tafel') ? tafelOben(z) + 1 : ort(z.classList.contains('beat') ? z.firstElementChild : z) - VH * .3); z.setAttribute('tabindex', '-1'); z.focus({preventScroll:true}); }); });
+    hin(z.classList.contains('tafel') ? tafelOben(z) + 1 : ort(z.classList.contains('beat') ? z.querySelector('.idx') : z) - VH * .36); z.setAttribute('tabindex', '-1'); z.focus({preventScroll:true}); }); });
   d.querySelector('.nav-in a').addEventListener('click', function(e){ e.preventDefault(); hin(0); });
   /* Faellt der Fokus auf etwas, das unter einer anderen Tafel liegt, holt die Seite es hervor. */
   d.addEventListener('focusin', function(e){ var el = e.target, t = el.closest && el.closest('.tafel'); if (!t || el.getAttribute('tabindex') === '-1') return;
@@ -695,8 +678,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
     nav.classList.toggle('scrolled', scrollY > 40);
     /* Schirm im Geraet */
     var mid = VH * (innerWidth <= 860 ? .8 : .72), step = 0;
-    beats.forEach(function(b){ if (b.firstElementChild.getBoundingClientRect().top < mid) step = +b.dataset.step; });
+    beats.forEach(function(b){ if (b.querySelector('.idx').getBoundingClientRect().top < mid) step = +b.dataset.step; });
     if (stage.dataset.step != step) stage.dataset.step = step;
+    beats.forEach(function(b){ b.classList.toggle('jetzt', +b.dataset.step === step); });
     /* Satz fuellen */
     var r = st.getBoundingClientRect(), q = calm ? 1 : cl((VH * .92 - r.top) / (VH * .5));
     words.forEach(function(w, n){ w.classList.toggle('on', n < Math.ceil(q * words.length)); });
@@ -708,11 +692,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
       t.style.setProperty('--dim', (c * .5).toFixed(3)); t.style.transform = c > .001 && c < 1 ? 'scale(' + (1 - .05 * c).toFixed(4) + ')' : ''; });
     /* Rand */
     if (rail){ var akt = -1, y = VH / 2, ton = 'hell';
-      ziele.forEach(function(z, i){ var e = z.classList.contains('beat') ? z.firstElementChild : z; if (e.getBoundingClientRect().top < VH * .62) akt = i; });
+      ziele.forEach(function(z, i){ var e = z.classList.contains('beat') ? z.querySelector('.idx') : z; if (e.getBoundingClientRect().top < VH * .62) akt = i; });
       marks.forEach(function(a, i){ if (i === akt) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
       for (var i = tafeln.length - 1; i >= 0; i--){ var b = tafeln[i].getBoundingClientRect(); if (b.top <= y && b.bottom > y){ ton = tafeln[i].dataset.ton; break; } }
       rail.dataset.ton = ton;
-      rail.classList.toggle('on', beats[0].firstElementChild.getBoundingClientRect().top < VH * .85 && nacht.getBoundingClientRect().top > VH * .45); }
+      rail.classList.toggle('on', beats[0].querySelector('.idx').getBoundingClientRect().top < VH * .85 && nacht.getBoundingClientRect().top > VH * .45); }
   }
   function frage(){ if (!wartet) wartet = requestAnimationFrame(bild); }
   addEventListener('scroll', frage, {passive:true}); addEventListener('resize', function(){ pins(); frage(); }); bild();
