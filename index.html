@@ -78,15 +78,13 @@ a{color:inherit;text-decoration:none}
 .idx i{flex:1;height:1px;background:var(--line)}
 .idx em{font-style:normal;color:var(--muted);letter-spacing:.04em;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Das Feld: ein Raster aus dem Ryse-Pfeil, liegt ueber den Flaechen und unter dem Text */
+/* Passkreuze wie auf einem Druckbogen: liegen ueber den Flaechen und unter dem Text */
 #feld{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
 .feld #feld{display:block}
 .show,.night>*,.orange>*,footer{position:relative;z-index:2}
-/* Ohne Skript: ein ruhiger Punktraster-Hof hinter dem Geraet */
-.stick::before{content:"";position:absolute;inset:-12% -75%;z-index:-1;opacity:.55;
-  background:radial-gradient(circle at 2px 2px,var(--primary) 1.7px,transparent 2.2px) 0 0/19px 19px;
-  -webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}
-.feld .stick::before{display:none}
+/* Ohne Skript dieselben Kreuze als ruhiges Muster */
+html:not(.feld) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.500 57h7M57 53.500v7' stroke='%2315100A' stroke-opacity='.17'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){html:not(.feld) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='114' height='114'%3E%3Cpath d='M53.500 57h7M57 53.500v7' stroke='%23F5EDE4' stroke-opacity='.17'/%3E%3C/svg%3E")}}
 
 /* Kopfzeile: ueber dem Hero frei, beim Scrollen eine Pille */
 header.nav{position:fixed;inset:0 0 auto 0;z-index:60}
@@ -568,7 +566,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <script>
 (function(){
   window.__ryse = true;
-  var d = document, stage = d.querySelector('.stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, welle = function(){};
+  var d = document, stage = d.querySelector('.stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Kopfzeile */
   var nav = d.querySelector('header.nav');
@@ -580,7 +578,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
   function pick(){
     var mid = innerHeight * (innerWidth <= 860 ? .68 : .55), step = 0;
     beats.forEach(function(b){ if (b.getBoundingClientRect().top < mid) step = +b.dataset.step; });
-    if (stage.dataset.step != step){ stage.dataset.step = step; welle(); }
+    if (stage.dataset.step != step) stage.dataset.step = step;
   }
   addEventListener('scroll', pick, {passive:true}); addEventListener('resize', pick); pick();
 
@@ -607,84 +605,48 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
     words.forEach(function(w, n){ w.classList.toggle('on', n < Math.ceil(q * words.length)); }); }
   addEventListener('scroll', fill, {passive:true}); fill();
 
-  /* Das Feld. Jede Zelle traegt den Ryse-Pfeil, seine Groesse ist die Helligkeit.
-     Hinter dem Geraet geht eine Scheibe auf, der Zeiger hebt das Feld an,
-     jeder Schritt schickt eine Welle nach oben rechts, und die Flaechen
-     loesen sich an ihrer Kante in Pfeile auf. */
+  /* Passkreuze. Sie laufen mit der Seite, weichen dem Text aus und
+     faerben sich unter dem Zeiger orange. */
   var c = d.getElementById('feld'), k = c.getContext && c.getContext('2d');
-  if (!k || !window.Path2D) return;
-  var P = new Path2D(d.querySelector('#i-mark path').getAttribute('d')), S, ink;
-  function sprite(col){ var s = d.createElement('canvas'); s.width = s.height = 96; var q = s.getContext('2d');
-    q.fillStyle = col; q.setTransform(.74, 0, 0, .74, 48 - 87.4 * .74, 48 - 203.8 * .74); q.fill(P); return s; }
-  function tints(){ var cs = getComputedStyle(d.documentElement); ink = cs.getPropertyValue('--ink').trim() || '#15100A';
-    S = {o:sprite('#E0741E'), d:sprite('#8E3107'), k:sprite('#000'), b:sprite(cs.getPropertyValue('--bone').trim() || '#FFFCF8')}; }
-  var phone = d.querySelector('.phone'), show = d.querySelector('.show'), night = d.querySelector('.night'), orange = d.querySelector('.orange'),
-      W, H, dpr, g, px = -9999, py = -9999, tx = px, ty = py, ptr = false, t0 = performance.now(), w0 = -9999, raf = 0, until = 0, zones;
+  if (!k) return;
+  var night = d.querySelector('.night'), orange = d.querySelector('.orange'),
+      W, H, dpr, g, ink, px = -9999, py = -9999, tx = px, ty = py, ptr = false, raf = 0, zones;
   function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ez(v){ return v * v * (3 - 2 * v); }
-  function hash(i, r){ var n = (i * 374761393 + r * 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
-  function size(){ W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); g = W <= 860 ? 15 : 19;
-    c.width = W * dpr; c.height = H * dpr;
-    zones = [].slice.call(d.querySelectorAll(W <= 860 ? 'h1,.lead,.night h2,.orange h2,.orange p' : 'h1,.lead,.l>div,.night h2,.orange h2,.orange p')); }
-  function draw(now){
-    var sy = scrollY, ph = phone.getBoundingClientRect(), sh = show.getBoundingClientRect(), n = night.getBoundingClientRect(), o = orange.getBoundingClientRect();
+  function size(){ W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); g = W <= 860 ? 96 : 114;
+    c.width = W * dpr; c.height = H * dpr; ink = getComputedStyle(d.documentElement).getPropertyValue('--ink').trim() || '#15100A';
+    zones = [].slice.call(d.querySelectorAll('h1,.lead,.l>div,.night h2,.orange h2,.orange p,footer span,footer nav')); }
+  function draw(){
+    var sy = scrollY, n = night.getBoundingClientRect(), o = orange.getBoundingClientRect(), ex = [];
     k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, H);
-    var e = calm ? .6 : ez(cl(-sh.top / Math.max(1, sh.height - H))),
-        R = W <= 860 ? W * .75 : Math.min(W * .4, H * .6), cx = ph.left + ph.width / 2,
-        cy = ph.bottom + (ph.top + ph.height / 2 - ph.bottom) * e,
-        intro = calm ? 1 : ez(cl((now - t0) / 1500)), wv = (now - w0) / 1100,
-        front = !calm && wv >= 0 && wv < 1 ? -260 + (W + H + 520) * ez(wv) : null,
-        ncx = W / 2, ncy = n.top + n.height / 2, ocy = o.top + o.height / 2, nR = Math.max(W, H) * .62, ex = [];
     tx += (px - tx) * .2; ty += (py - ty) * .2;
     zones.forEach(function(el){ var r = el.getBoundingClientRect(); if (r.width && r.bottom > -90 && r.top < H + 90) ex.push(r); });
-    function calmAt(X, Y){ for (var f = 1, j = 0; j < ex.length; j++){ var r = ex[j],
-        dx = Math.max(r.left - 22 - X, 0, X - r.right - 22), dy = Math.max(r.top - 22 - Y, 0, Y - r.bottom - 22);
-        f = Math.min(f, cl(Math.sqrt(dx * dx + dy * dy) / 70)); } return f; }
-    for (var r = Math.floor(sy / g), Y; (Y = r * g + g / 2 - sy) < H + g; r++){
-      for (var i = 0, X; (X = i * g + g / 2) < W + g; i++){
-        var v, sp = S.o, hard = false, dd, q, up;
-        if (Y >= o.top && Y < o.bottom){
-          dd = Math.sqrt((X - ncx) * (X - ncx) + (Y - ocy) * (Y - ocy)); sp = S.d; v = .2 + .5 * cl(1 - dd / nR);
-          q = (Y - o.top) / 120; if (q < 1){ sp = S.k; v = (1 - q) * (1 - q) * 1.05; hard = true; }
-        } else if (Y >= n.top && Y < n.bottom){
-          dd = Math.sqrt((X - ncx) * (X - ncx) + (Y - ncy) * (Y - ncy)); v = Math.pow(cl(1 - dd / nR), 1.2) * .95;
-          up = cl(1 - (o.top - Y) / 240); if (up * up > v){ v = up * up * 1.05; hard = true; }
-          q = (Y - n.top) / 120; if (q < 1 && (1 - q) * (1 - q) > v){ sp = S.b; v = (1 - q) * (1 - q) * 1.05; hard = true; }
-        } else {
-          dd = Math.sqrt((X - cx) * (X - cx) + (Y - cy) * (Y - cy)); v = Math.pow(cl((R - dd) / (R * .8)), 1.3) * intro;
-          if (front !== null){ q = X + (H - Y) - front; v += .36 * Math.exp(-q * q / 26000); }
-          up = Y < n.top ? cl(1 - (n.top - Y) / 240) : 0; if (up * up > v){ sp = S.k; v = up * up * 1.05; hard = true; }
-        }
-        if (ptr){ dd = Math.sqrt((X - tx) * (X - tx) + (Y - ty) * (Y - ty)); if (dd < 190){ q = 1 - dd / 190; v += .5 * q * q; } }
-        if (v < .06) continue;
-        if (!hard) v *= calmAt(X, Y) * (.84 + .32 * hash(i, r));
-        if (v < .06) continue;
-        q = g * 1.24 * Math.min(v, 1.06);
-        k.globalAlpha = sp === S.o ? Math.min(1, .28 + .72 * v) : 1;
-        k.drawImage(sp, X - q / 2, Y - q / 2, q, q);
+    for (var r = Math.ceil(sy / g), Y; (Y = r * g - sy) < H; r++){
+      for (var i = 1, X; (X = i * g) < W; i++){
+        for (var f = 1, j = 0; j < ex.length; j++){ var b = ex[j],
+          dx = Math.max(b.left - 22 - X, 0, X - b.right - 22), dy = Math.max(b.top - 22 - Y, 0, Y - b.bottom - 22);
+          f = Math.min(f, cl(Math.sqrt(dx * dx + dy * dy) / 70)); }
+        if (!f) continue;
+        var onO = Y >= o.top && Y < o.bottom, onN = Y >= n.top && Y < n.bottom,
+            col = onO || onN ? '#fff' : ink, a = onO ? .34 : onN ? .24 : .17, h = 3.5;
+        if (ptr){ var dd = Math.sqrt((X - tx) * (X - tx) + (Y - ty) * (Y - ty)); if (dd < 190){ var q = 1 - dd / 190;
+          if (!onO) col = '#E0741E'; a += (1 - a) * q; h += 2.5 * q; } }
+        k.globalAlpha = a * f; k.fillStyle = col; k.fillRect(X - h, Y - .5, h * 2, 1); k.fillRect(X - .5, Y - h, 1, h * 2);
       }
-    }
-    /* Passkreuze wie auf einem Druckbogen, nur auf dem hellen Grund */
-    k.fillStyle = ink;
-    for (r = Math.ceil(sy / (g * 6)); (Y = r * g * 6 - sy) < H; r++){
-      if (Y > n.top - 240) break;
-      for (i = 1; (X = i * g * 6) < W; i++){ k.globalAlpha = .17 * calmAt(X, Y); k.fillRect(X - 3.5, Y - .5, 7, 1); k.fillRect(X - .5, Y - 3.5, 1, 7); }
     }
     k.globalAlpha = 1;
   }
-  function tick(now){ raf = 0; draw(now); if (now < until || Math.abs(tx - px) + Math.abs(ty - py) > .6) raf = requestAnimationFrame(tick); }
-  function ask(ms){ until = Math.max(until, performance.now() + (ms || 0)); if (!raf) raf = requestAnimationFrame(tick); }
-  tints(); size(); d.documentElement.classList.add('feld');
-  welle = function(){ if (!calm){ w0 = performance.now(); ask(1150); } };
-  addEventListener('scroll', function(){ ask(0); }, {passive:true});
-  addEventListener('resize', function(){ size(); ask(0); });
+  function tick(){ raf = 0; draw(); if (Math.abs(tx - px) + Math.abs(ty - py) > .6) raf = requestAnimationFrame(tick); }
+  function ask(){ if (!raf) raf = requestAnimationFrame(tick); }
+  size(); d.documentElement.classList.add('feld');
+  addEventListener('scroll', ask, {passive:true});
+  addEventListener('resize', function(){ size(); ask(); });
   if (!calm && matchMedia('(hover: hover)').matches){
-    addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!ptr){ ptr = true; tx = px; ty = py; } ask(0); }, {passive:true});
-    d.documentElement.addEventListener('pointerleave', function(){ px = -9999; py = -9999; ptr = false; ask(0); });
+    addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!ptr){ ptr = true; tx = px; ty = py; } ask(); }, {passive:true});
+    d.documentElement.addEventListener('pointerleave', function(){ ptr = false; px = tx; py = ty; ask(); });
   }
-  var mq = matchMedia('(prefers-color-scheme: dark)'), re = function(){ tints(); ask(0); };
+  var mq = matchMedia('(prefers-color-scheme: dark)'), re = function(){ size(); ask(); };
   mq.addEventListener ? mq.addEventListener('change', re) : mq.addListener(re);
-  ask(1600);
+  ask();
 })();
 </script>
 </body>
