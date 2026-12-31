@@ -95,7 +95,8 @@ nav.back a:hover { color: var(--ink); }
 /* --- Text --- */
 
 main h1 {
-  font-size: 1.95rem; line-height: 1.2; letter-spacing: -.022em;
+  font-size: clamp(1.5rem, 7.9vw, 1.95rem); line-height: 1.2; letter-spacing: -.022em;
+  overflow-wrap: break-word;
   margin: 0 0 6px; font-weight: 700;
 }
 main h2 {
