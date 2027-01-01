@@ -168,7 +168,7 @@ html:not(.js) .nav-cta{opacity:1;visibility:visible}
 .phone::before,.phone::after{content:"";position:absolute;z-index:-1;width:.5em;border-radius:.2em}
 .phone::before{left:-.24em;top:14.2em;height:19.6em;background:linear-gradient(#8f8980,#8f8980) 0 0/100% 3.2em no-repeat,linear-gradient(#8f8980,#8f8980) 0 6.4em/100% 5.6em no-repeat,linear-gradient(#8f8980,#8f8980) 0 14em/100% 5.6em no-repeat}
 .phone::after{right:-.24em;top:23.5em;height:9.2em;background:#8f8980}
-.glass{position:relative;width:100%;height:100%;border-radius:5.75em;border:.64em solid #060505;overflow:hidden;background:#FAF6F2;box-shadow:0 0 0 .1em #2b2622}
+.glass{position:relative;isolation:isolate;width:100%;height:100%;border-radius:5.75em;border:.64em solid #060505;overflow:hidden;background:#FAF6F2;box-shadow:0 0 0 .1em #2b2622}
 .island{position:absolute;top:1em;left:50%;width:11em;height:3.2em;margin-left:-5.5em;border-radius:2em;background:#000;z-index:9}
 .island::after{content:"";position:absolute;right:.95em;top:50%;width:1.1em;height:1.1em;margin-top:-.55em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a3a66 0,#0c1122 45%,#000 70%)}
 .sb{position:absolute;inset:0 0 auto 0;height:5.4em;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:.6em 3.2em 0 3.6em}
@@ -242,7 +242,8 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .quick svg{width:2.1em;height:2.1em;display:block;margin:0 auto .5em}
 .quick i{font-style:normal;font-size:1.25em;font-weight:500;color:#1A1612}
 /* Startbild: nur wenn das Skript laeuft */
-.splash{position:absolute;inset:0;z-index:7;background:linear-gradient(165deg,#FFA24A,#EC6A1B 45%,#B9430F);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
+/* Eigene Rundung: Safari schneidet die Ebene waehrend des Ausblendens sonst eckig ab. */
+.splash{position:absolute;inset:0;z-index:7;border-radius:5.1em;background:linear-gradient(165deg,#FFA24A,#EC6A1B 45%,#B9430F);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
 .splash svg{width:6.5em;height:7em}
 .js .boot .splash{opacity:1;visibility:visible;transition:none}
 
@@ -392,6 +393,9 @@ footer span a{padding:0}
   .stick{top:calc(var(--header-h) + 14px);padding-bottom:0;height:max-content}
   .bl{display:block;background:var(--bone);box-shadow:0 -34px 30px var(--bone);position:sticky;bottom:0;margin:0 -20px;padding:8px 20px calc(28px + env(safe-area-inset-bottom,0px));min-height:calc(100svh - var(--header-h) - var(--ph) - 30px)}
   .text p{margin-top:14px;max-width:none}.idx{margin-bottom:14px}
+  /* Am Telefon ist die Tafel so schmal, dass die Kreuze durch den Text laufen. Dort bleiben die Flaechen glatt. */
+  .tafel,.tafel[data-ton=dunkel],.tafel::before{background-image:none}
+  .tafel[data-ton=orange]{background-image:linear-gradient(165deg,#DF6417,#C24F0D 50%,#9C370A);background-size:auto}
   /* Am Telefon steht immer nur der Text des laufenden Schritts */
   .js .bl{transition:opacity .35s var(--ease)}
   .js .beat:not(.jetzt) .bl{opacity:0}
@@ -410,7 +414,7 @@ footer span a{padding:0}
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://ryse-solutions.ch/#organization","name":"Ryse Solutions KLG","url":"https://ryse-solutions.ch/","logo":"https://ryse-solutions.ch/favicon.png","email":"ryse.support@gmail.com","areaServed":"CH","vatID":"CHE-268.832.753","address":{"@type":"PostalAddress","streetAddress":"Talackerstrasse 15","postalCode":"5037","addressLocality":"Muhen","addressRegion":"AG","addressCountry":"CH"}},
 {"@type":"WebSite","@id":"https://ryse-solutions.ch/#website","url":"https://ryse-solutions.ch/","name":"Ryse","inLanguage":"de-CH","publisher":{"@id":"https://ryse-solutions.ch/#organization"}},
-{"@type":"SoftwareApplication","@id":"https://ryse-solutions.ch/#app","name":"Ryse","operatingSystem":"iOS 17, iPadOS 17","applicationCategory":"BusinessApplication","inLanguage":"de-CH","offers":{"@type":"Offer","price":"15.00","priceCurrency":"CHF"},"publisher":{"@id":"https://ryse-solutions.ch/#organization"}}
+{"@type":"SoftwareApplication","@id":"https://ryse-solutions.ch/#app","keywords":["Offerten","Rechnungen","QR-Zahlteil","MWST-Abrechnung","Zahlungserinnerung","Jahresabschluss"],"name":"Ryse","operatingSystem":"iOS 17, iPadOS 17","applicationCategory":"BusinessApplication","inLanguage":"de-CH","offers":{"@type":"Offer","price":"15.00","priceCurrency":"CHF"},"publisher":{"@id":"https://ryse-solutions.ch/#organization"}}
 ]}
 </script>
 </head>

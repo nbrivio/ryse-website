@@ -1,0 +1,36 @@
+# Ryse
+
+> Ryse ist eine App für iPhone und iPad, mit der Einzelunternehmen und kleine Betriebe in der Schweiz Offerten und Rechnungen schreiben. Aus der Offerte wird mit einem Tipp die Rechnung mit Schweizer QR-Zahlteil, dazu kommen Zahlungserinnerungen, MWST-Abrechnung und ein Paket für die Treuhand.
+
+## Auf einen Blick
+
+- Für wen: Handwerker, Gärtner, Caterer, Berater und Dienstleister in der Schweiz
+- Preis: 14 Tage gratis, danach CHF 15 im Monat oder CHF 150 im Jahr, jederzeit kündbar über den App Store
+- Geräte: iPhone und iPad ab iOS 17, eine Fassung für Android gibt es noch nicht
+- Daten: auf Servern in der Schweiz (Region Zürich), kein Tracking, keine Werbung
+- Ohne Internet nutzbar, der Abgleich folgt mit der nächsten Verbindung
+- Anbieterin: Ryse Solutions KLG, Talackerstrasse 15, 5037 Muhen, Schweiz
+- Kontakt: ryse.support@gmail.com
+
+## Was Ryse kann
+
+- Offerten aus dem eigenen Leistungskatalog schreiben und als PDF senden
+- Offerten in Rechnungen umwandeln, mit QR-Zahlteil auf jeder Rechnung
+- Bezahlte, offene und überfällige Rechnungen sehen und auf Knopfdruck erinnern
+- MWST-Abrechnung für Quartal, Halbjahr oder Jahr als PDF und CSV
+- Jahresabschluss-Paket für die Treuhand als ZIP
+
+## Grenzen
+
+- Ryse ist keine Buchhaltungssoftware und ersetzt keine Steuerberatung.
+- Die MWST-Abrechnung reicht man selbst bei der ESTV ein.
+
+## Seiten
+
+- [Startseite](https://ryse-solutions.ch/): der Weg von der Offerte bis zum Abschluss
+- [Preis](https://ryse-solutions.ch/preis.html): was das Abo kostet und enthält
+- [Fragen](https://ryse-solutions.ch/fragen.html): Antworten zu Daten, MWST, Kündigung und Geräten
+- [Über uns](https://ryse-solutions.ch/ueber-uns.html): wer Ryse entwickelt
+- [Support](https://ryse-solutions.ch/ryse-legal/support.html): Hilfe und Kontakt
+- [AGB](https://ryse-solutions.ch/ryse-legal/agb.html) und [Datenschutz](https://ryse-solutions.ch/ryse-legal/datenschutz.html)
+- [Ryse im App Store](https://apps.apple.com/ch/app/ryse-f%C3%BCr-schweizer-kmu/id6760948754)
